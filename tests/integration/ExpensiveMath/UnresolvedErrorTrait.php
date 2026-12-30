@@ -6,6 +6,8 @@ use Famoser\Elliptic\Math\EDMath;
 use Famoser\Elliptic\Math\EDUnsafeMath;
 use Famoser\Elliptic\Math\MG_ED_Math;
 use Famoser\Elliptic\Tests\Integration\RFC7784\MG_ED_MathTest;
+use Famoser\Elliptic\Tests\Unit\Math\Calculator\ConsistencyTest;
+use Famoser\Elliptic\Tests\Unit\Math\SanityTest;
 
 trait UnresolvedErrorTrait
 {
@@ -21,15 +23,12 @@ trait UnresolvedErrorTrait
             $this->markTestSkipped('MG_ED_Math is incorrect in relation to the baseline.');
         }
 
-        // ED cycles incorrectly
+        // curve448Edwards has wrong order in the RFC (the actual order is 2N).
         if (
-            /*
-             *  Fails because infinity point of G is not in expected (0,1) torsion, but another torsion. So mathematically correct, but implementation is not sufficiently generic.
-             *  Could resolve by storing the expected infinity point explicitly on the curve, then math->getInfinity() would point to that curve point.
-             */
-            ($class === ConsistencyTest::class && $function === 'testMulCycle' &&  $args[3] === 'curve448Edwards')
+            ($class === SanityTest::class && $function === 'testOrder' && $args[3] === 'curve448Edwards') ||
+            ($class === ConsistencyTest::class && $function === 'testMulCycle' && $args[3] === 'curve448Edwards')
         ) {
-            $this->markTestSkipped('EDMath & EDUnsafeMath cycles incorrectly (G * N*h != 0).');
+            $this->markTestSkipped('The curve448Edwards has a basepoint of wrong order.');
         }
     }
 }

@@ -3,6 +3,7 @@
 namespace Famoser\Elliptic\Tests\Unit\Curves;
 
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
+use Famoser\Elliptic\Math\EDUnsafeMath;
 use Famoser\Elliptic\Math\MathInterface;
 use Famoser\Elliptic\Math\MG_ED_Math;
 use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
@@ -57,6 +58,18 @@ class BernsteinTest extends TestCase
 
         $order = gmp_sub(gmp_pow(2, 446), gmp_init('8335dc163bb124b65129c96fde933d8d723a70aadc873d6d54a7bb0d', 16));
         $this->assertEquals(0, gmp_cmp($order, $curve->getN()));
+    }
+
+    public function testCurve448EdwardsInvalidGroupOrder(): void
+    {
+        $curve = BernsteinCurveFactory::curve448Edwards();
+        $math = new EDUnsafeMath($curve);
+
+        $res = $math->mulG($curve->getN());
+        $this->assertFalse($res->equals($math->getInfinity()));
+
+        $res2 = $math->mul($res, gmp_init(2));
+        $this->assertTrue($res2->equals($math->getInfinity()));
     }
 
     public static function provideBirationalMaps(): \Generator
