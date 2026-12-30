@@ -121,8 +121,8 @@ class XdhTest extends TestCase
         }
 
         $curve = BernsteinCurveFactory::curve448();
-        $map = BernsteinCurveFactory::curve448ToEdwards();
-        $targetCurve = BernsteinCurveFactory::curve448Edwards();
+        $map = BernsteinCurveFactory::curve448ToEdwardsNegated();
+        $targetCurve = BernsteinCurveFactory::curve448EdwardsNegated();
         $unsafeMath = new MGUnsafeMath($curve);
         $math = new MG_ED_Math($curve, $map, $targetCurve);
         $rfcMath = new MGXCalculator($curve);
@@ -148,12 +148,10 @@ class XdhTest extends TestCase
 
         $rfc = $rfcMath->mul($publicPoint->x, $decodedPrivate);
         $this->assertEquals(0, gmp_cmp($rfc, $sharedSecretBaseline->x));
-        /* TODO: result is mostly wrong from "real" math
         if (gmp_cmp($rfc, 0) === 0) {
             $this->assertTrue($math->isInfinity($sharedSecret));
         } else {
             $this->assertTrue($sharedSecretBaseline->equals($sharedSecret));
         }
-        */
     }
 }

@@ -95,7 +95,8 @@ class CurveRepository
         'curve25519' => [BernsteinCurveFactory::class, 'curve25519'],
         'curve448' => [BernsteinCurveFactory::class, 'curve448'],
         'edwards25519' => [BernsteinCurveFactory::class, 'edwards25519'],
-        'curve448Edwards' => [BernsteinCurveFactory::class, 'curve448Edwards'],
+        // 'curve448Edwards' => [BernsteinCurveFactory::class, 'curve448Edwards'], The curve has the wrong order specified in the RFC
+        'curve448EdwardsNegated' => [BernsteinCurveFactory::class, 'curve448EdwardsNegated'],
         'edwards448' => [BernsteinCurveFactory::class, 'edwards448'],
     ];
 

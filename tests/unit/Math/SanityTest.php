@@ -17,13 +17,10 @@ use Famoser\Elliptic\Math\SWUnsafeMath;
 use Famoser\Elliptic\Math\TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\TwEDUnsafeMath;
 use Famoser\Elliptic\Primitives\Point;
-use Famoser\Elliptic\Tests\Integration\ExpensiveMath\UnresolvedErrorTrait;
 use PHPUnit\Framework\TestCase;
 
 class SanityTest extends TestCase
 {
-    use UnresolvedErrorTrait;
-
     public static function maths(): array
     {
         $secpCurves = [
@@ -59,7 +56,7 @@ class SanityTest extends TestCase
         ];
 
         $bernsteinEdCurves = [
-            'curve448ToEdwards' => [BernsteinCurveFactory::curve448(), BernsteinCurveFactory::curve448ToEdwards(), BernsteinCurveFactory::curve448Edwards()]
+            'curve448ToEdwards' => [BernsteinCurveFactory::curve448(), BernsteinCurveFactory::curve448ToEdwardsNegated(), BernsteinCurveFactory::curve448EdwardsNegated()]
         ];
 
         $twistedEdwardsCurves = [
@@ -68,7 +65,7 @@ class SanityTest extends TestCase
 
         $edwardsCurves = [
             'edwards448' => BernsteinCurveFactory::edwards448(),
-            'curve448Edwards' => BernsteinCurveFactory::curve448Edwards()
+            'curve448EdwardsNegated' => BernsteinCurveFactory::curve448EdwardsNegated()
         ];
 
         $testsets = [];
@@ -136,8 +133,6 @@ class SanityTest extends TestCase
      */
     public function testOrder(string $curveName, MathInterface $math): void
     {
-        $this->skipUnresolvedError(__CLASS__, __FUNCTION__, $math::class, $curveName);
-
         $curve = $math->getCurve();
 
         $actual = $math->mulG($curve->getN());

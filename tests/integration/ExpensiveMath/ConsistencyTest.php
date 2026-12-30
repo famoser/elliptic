@@ -7,8 +7,6 @@ use Famoser\Elliptic\Tests\Unit\Math\SanityTest;
 
 class ConsistencyTest extends SanityTest
 {
-    use UnresolvedErrorTrait;
-
     /**
      * @dataProvider maths
      */
@@ -110,8 +108,6 @@ class ConsistencyTest extends SanityTest
      */
     public function testMulCycle(string $curveName, MathInterface $math): void
     {
-        $this->skipUnresolvedError(__CLASS__, __FUNCTION__, $math::class, $curveName);
-
         $curve = $math->getCurve();
 
         // G * N = 0
