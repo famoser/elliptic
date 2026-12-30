@@ -166,6 +166,69 @@ class BernsteinCurveFactory
         return new Curve(CurveType::Montgomery, $p, $a, $b, $P, $order, $cofactor);
     }
 
+    public static function curve448ToEdwardsNegated(): BirationalMap
+    {
+        $p = gmp_init('FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFE FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF', 16);
+        $field = new PrimeField($p);
+
+        // sqrt(156324)
+        // - calculated using sage: sqrt(GF(2^448-2^224-1)(156324), all=True)
+        // - then chosen the first value as it correctly converts the base points
+        $squareRootOf15634 = gmp_init('45B2C5F7 D649EED0 77ED1AE4 5F44D541 43E34F71 4B71AA96 C945AF01 2D182975 0734CDE9 FADDBDA4 C066F7ED 54419CA5 2C85DE1E 8AAE4E6C', 16);
+
+        /**
+         * The maps in RFC 7748 are (x, y) = (sqrt(156324)*u/v, (1+u)/(1-u)) and (u, v) = ((y-1)/(y+1), sqrt(156324)*u/x).
+         * These map infinity to (0, -1), instead of the neutral element (0, 1), so we need to negate y.
+         */
+        // (x, y) = (sqrt(156324)*u/v, (1+u)/(u-1))
+        $map = static function (MathInterface $edwardsMath, Point $point) use ($field, $squareRootOf15634) {
+            // infinity has no affine representation on montgomery curves; we use (0, 1), which is not on the curve
+            if (gmp_cmp($point->x, 0) === 0 && gmp_cmp($point->y, 1) === 0) {
+                return $edwardsMath->getInfinity();
+            }
+
+            $x = $field->mul(
+                $field->mul($squareRootOf15634, $point->x),
+                /** @phpstan-ignore-next-line */
+                $field->invert($point->y)
+            );
+
+            $y = $field->mul(
+                $field->add(gmp_init(1), $point->x),
+                /** @phpstan-ignore-next-line */
+                $field->invert(
+                    $field->sub($point->x, gmp_init(1))
+                )
+            );
+
+            return new Point($x, $y);
+        };
+
+        // (u, v) = ((y+1)/(y-1), sqrt(156324)*u/x)
+        $reverse = static function (MathInterface $montgomeryMath, Point $point) use ($field, $squareRootOf15634) {
+            $divisor = $field->sub($point->y, gmp_init(1));
+            if (gmp_cmp($divisor, 0) === 0) {
+                return $montgomeryMath->getInfinity();
+            }
+
+            $u = $field->mul(
+                $field->add($point->y, gmp_init(1)),
+                /** @phpstan-ignore-next-line */
+                $field->invert($divisor)
+            );
+
+            $v = $field->mul(
+                $field->mul($squareRootOf15634, $u),
+                /** @phpstan-ignore-next-line */
+                $field->invert($point->x)
+            );
+
+            return new Point($u, $v);
+        };
+
+        return new BirationalMap($map, $reverse);
+    }
+
     public static function curve448ToEdwards(): BirationalMap
     {
         $p = gmp_init('FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFE FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF', 16);
@@ -183,7 +246,7 @@ class BernsteinCurveFactory
                 /** @phpstan-ignore-next-line */
                 $field->invert($point->y)
             );
-            // note: if x === 0, then y === 1 (as opposed to the other map from curve25519 to edwards25519
+            // note: if x === 0, then y === 1 (as opposed to the other map from curve25519 to edwards25519)
             $y = $field->mul(
                 $field->add(gmp_init(1), $point->x),
                 /** @phpstan-ignore-next-line */
@@ -236,6 +299,34 @@ class BernsteinCurveFactory
         $y = gmp_init('363419362147803445274661903944002267176820680343659030140745099
       590306164083365386343198191849338272965044442230921818680526749009
       182718', 10);
+        $P = new Point($x, $y);
+
+        // order = 2^446 - 0x8335dc163bb124b65129c96fde933d8d723a70aadc873d6d54a7bb0d
+        // this order is from the RFC, but it is wrong. the actual order is 2*$order.
+        $order = gmp_init('3FFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF 7CCA23E9 C44EDB49 AED63690 216CC272 8DC58F55 2378C292 AB5844F3', 16);
+        $cofactor = gmp_init(4);
+
+        return new Curve(CurveType::Edwards, $p, $a, $d, $P, $order, $cofactor);
+    }
+
+    public static function curve448EdwardsNegated(): Curve
+    {
+        // p = 2^448 - 2^224 - 1
+        $p = gmp_init('FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFE FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF', 16);
+        // a = 1 mod p
+        $a = gmp_init('1', 10);
+        $d = gmp_init('611975850744529176160423220965553317543219696871016626328968936415
+      087860042636474891785599283666020414768678979989378147065462815545
+      017', 10);
+
+        $x = gmp_init('345397493039729516374008604150537410266655260075183290216406970
+      281645695073672344430481787759340633221708391583424041788924124567
+      700732', 10);
+        // RFC 7748 defines -y here. However, that point has order 2*N, as it includes the 2-torsion point (0, -1).
+        // The negated y gives the point of order N; consistent with the map in curve448ToEdwards().
+        $y = gmp_init('363419362147803445274661903944002267176820680343659030140745099
+      590306164083365386343198191849338272965044442230921818680526749009
+      182721', 10);
         $P = new Point($x, $y);
 
         // order = 2^446 - 0x8335dc163bb124b65129c96fde933d8d723a70aadc873d6d54a7bb0d

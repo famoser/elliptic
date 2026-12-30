@@ -70,6 +70,11 @@ class BernsteinTest extends TestCase
 
         $res2 = $math->mul($res, gmp_init(2));
         $this->assertTrue($res2->equals($math->getInfinity()));
+
+        $mapping = BernsteinCurveFactory::curve448ToEdwards();
+        $curve448 = BernsteinCurveFactory::curve448();
+        $actualG = $mapping->map($math, $curve448->getG());
+        $this->assertTrue($curve->getG()->equals($actualG));
     }
 
     public static function provideBirationalMaps(): \Generator
@@ -81,8 +86,8 @@ class BernsteinTest extends TestCase
         yield [$math, $curve, $mapping, $targetCurve];
 
         $curve = BernsteinCurveFactory::curve448();
-        $mapping = BernsteinCurveFactory::curve448ToEdwards();
-        $targetCurve = BernsteinCurveFactory::curve448Edwards();
+        $mapping = BernsteinCurveFactory::curve448ToEdwardsNegated();
+        $targetCurve = BernsteinCurveFactory::curve448EdwardsNegated();
         $math = new MG_ED_Math($curve, $mapping, $targetCurve);
         yield [$math, $curve, $mapping, $targetCurve];
     }

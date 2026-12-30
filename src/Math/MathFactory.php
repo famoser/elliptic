@@ -44,9 +44,9 @@ class MathFactory
             /** @phpstan-ignore-next-line */
             'curve25519' => new MG_TwED_ANeg1_Math($curve, BernsteinCurveFactory::curve25519ToEdwards25519(), $this->curveRepository->findByName('edwards25519')),
             /** @phpstan-ignore-next-line */
-            'curve448' => new MG_ED_Math($curve, BernsteinCurveFactory::curve448ToEdwards(), $this->curveRepository->findByName('curve448Edwards')),
+            'curve448' => new MG_ED_Math($curve, BernsteinCurveFactory::curve448ToEdwardsNegated(), $this->curveRepository->findByName('curve448EdwardsNegated')),
             'edwards25519' => new TwED_ANeg1_Math($curve),
-            'edwards448', 'curve448Edwards' => new EDMath($curve),
+            'edwards448', 'curve448EdwardsNegated' => new EDMath($curve), // 'curve448Edwards' not provided as group order from RFC is wrong
 
             default => null,
         };

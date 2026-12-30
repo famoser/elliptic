@@ -20,8 +20,6 @@ use PHPUnit\Framework\TestCase;
 
 class ComparisonTest extends TestCase
 {
-    use UnresolvedErrorTrait;
-
     public static function mathWithBaseline(): array
     {
         $secpCurves = [
@@ -57,7 +55,7 @@ class ComparisonTest extends TestCase
         ];
 
         $bernsteinEdCurves = [
-            'curve448ToEdwards' => [BernsteinCurveFactory::curve448(), BernsteinCurveFactory::curve448ToEdwards(), BernsteinCurveFactory::curve448Edwards()]
+            'curve448ToEdwardsNegated' => [BernsteinCurveFactory::curve448(), BernsteinCurveFactory::curve448ToEdwardsNegated(), BernsteinCurveFactory::curve448EdwardsNegated()]
         ];
 
         $twistedEdwardsCurves = [
@@ -66,7 +64,7 @@ class ComparisonTest extends TestCase
 
         $edwardsCurves = [
             'edwards448' => BernsteinCurveFactory::edwards448(),
-            'curve448Edwards' => BernsteinCurveFactory::curve448Edwards()
+            'curve448EdwardsNegated' => BernsteinCurveFactory::curve448EdwardsNegated()
         ];
 
         $testsets = [];
@@ -135,8 +133,6 @@ class ComparisonTest extends TestCase
      */
     public function testDouble(string $curveName, MathInterface $math, MathInterface $baseline): void
     {
-        $this->skipUnresolvedError(__CLASS__, __FUNCTION__, $math::class, $curveName);
-
         $curve = $math->getCurve();
 
         $expected = $curve->getG();
@@ -162,8 +158,6 @@ class ComparisonTest extends TestCase
      */
     public function testMulSameResult(string $curveName, MathInterface $math, MathInterface $baseline): void
     {
-        $this->skipUnresolvedError(__CLASS__, __FUNCTION__, $math::class, $curveName);
-
         $curve = $math->getCurve();
 
         $order = $curve->getN();
