@@ -3,8 +3,9 @@
 namespace Famoser\Elliptic\Tests\Integration\ExpensiveMath;
 
 use Famoser\Elliptic\Math\MathInterface;
+use Famoser\Elliptic\Tests\Unit\Math\SanityTest;
 
-class ConsistencyTest extends \Famoser\Elliptic\Tests\Unit\Math\ConsistencyTest
+class ConsistencyTest extends SanityTest
 {
     use UnresolvedErrorTrait;
 

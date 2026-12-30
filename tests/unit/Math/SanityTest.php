@@ -17,10 +17,13 @@ use Famoser\Elliptic\Math\SWUnsafeMath;
 use Famoser\Elliptic\Math\TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\TwEDUnsafeMath;
 use Famoser\Elliptic\Primitives\Point;
+use Famoser\Elliptic\Tests\Integration\ExpensiveMath\UnresolvedErrorTrait;
 use PHPUnit\Framework\TestCase;
 
-class ConsistencyTest extends TestCase
+class SanityTest extends TestCase
 {
+    use UnresolvedErrorTrait;
+
     public static function maths(): array
     {
         $secpCurves = [
@@ -126,6 +129,20 @@ class ConsistencyTest extends TestCase
         $actual = $math->mulH($curve->getG());
 
         $this->assertObjectEquals($expected, $actual);
+    }
+
+    /**
+     * @dataProvider maths
+     */
+    public function testOrder(string $curveName, MathInterface $math): void
+    {
+        $this->skipUnresolvedError(__CLASS__, __FUNCTION__, $math::class, $curveName);
+
+        $curve = $math->getCurve();
+
+        $actual = $math->mulG($curve->getN());
+
+        $this->assertTrue($math->isInfinity($actual));
     }
 
     /**
