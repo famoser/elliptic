@@ -47,10 +47,7 @@ All curves, except the `secp*k1` and the `brainpool*r1` variants, have hardened 
 | `MG_TwED_ANeg1_Math`         | `curve25519`                                           | :white_check_mark:  | :warning:                   | 2.5     |
 | `TwED_ANeg1_Math`            | `edwards25519`                                         | :white_check_mark:  | :grey_question:             | 2.5     |
 | `EDMath`                     | `edwards448`, `curve448Edwards`                        | :white_check_mark:  | :grey_question:             | 2       |
-| `MG_ED_Math`                 | `curve448`                                             | :x:                 | :grey_question:             | 2       |
-
-Correctness:
-- `MG_ED_Math` performs incorrectly in relation to baselines (e.g., third party testcases). It should not be used.
+| `MG_ED_Math`                 | `curve448`                                             | :white_check_mark:                 | :grey_question:             | 2       |
 
 Hardened:
 - No implementation can be shown constant-time, and other side-channels are not quantitively assessed.
