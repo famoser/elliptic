@@ -51,6 +51,6 @@ class ClampedMathTest extends TestCase
         $this->assertTrue($clamped->double($G)->equals($math->double($G)));
         $this->assertTrue($clamped->getIdentity()->equals($math->getIdentity()));
         $this->assertEquals($clamped->isIdentity($G), $math->isIdentity($G));
-        $this->assertTrue($clamped->isIdentity($clamped->getIdentity()), $math->isIdentity($math->getIdentity()));
+        $this->assertEquals($clamped->isIdentity($clamped->getIdentity()), $math->isIdentity($math->getIdentity()));
     }
 }
