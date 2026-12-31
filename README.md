@@ -20,13 +20,21 @@ $math = $mathFactory->createHardenedMath($curve);
 $G2 = $math->double($curve->getG());
 $G3 = $math->add($curve->getG(), $G2);
 $GA = $math->mul($curve->getG(), gmp_init(3));
-if ($G3->equals($GA)) { echo "success"; }
+assert($G3->equals($GA));
+
+// serialize
+$serializer = SECSerializer::createFromMath($math);
+echo $serializer->serialize($GA);
 ```
 
 Functionality overview:
 - Curves: Use `SEC2`, `brainpool` and the bernstein curves (`curve25519` and `curve448`).
 - Math: Operate on the curves using `add`, `double` and `mul`.
-- Decoders: Decode according to SEC or bernstein. Recover points given only an x or y coordinate.
+- Serializer: Serialize from and to hex with the `SECSerializer` or `RFC7784Serializer` (for bernstein curves).
+
+There are some low-level features if you know what you are doing:
+- Decoders: Recover points given only an x or y coordinate.
+- Co-factors: For the bernstein curves, there is a `CofactorValidator` and `ClampedMath` that may be useful.
 
 Compared to the popular `paragonie/phpecc`, this library focuses on the math on the elliptic curves directly, and does not implement any cryptographic primitives. 
 For this task, this library is around 100x [sic!] faster, while not performing significantly worse in terms of side-channels.
