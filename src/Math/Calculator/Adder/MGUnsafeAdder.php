@@ -49,7 +49,7 @@ trait MGUnsafeAdder
 
     private function doubleRule5(Point $a): Point
     {
-        if (gmp_cmp($a->y, 0) === 0) {
+        if ($this->isIdentity($a)) {
             return $this->getIdentity();
         }
 
