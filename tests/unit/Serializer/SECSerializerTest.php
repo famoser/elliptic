@@ -2,7 +2,10 @@
 
 namespace Famoser\Elliptic\Tests\Unit\Serializer;
 
+use Famoser\Elliptic\Curves\BernsteinCurveFactory;
+use Famoser\Elliptic\Curves\CurveRepository;
 use Famoser\Elliptic\Curves\SEC2CurveFactory;
+use Famoser\Elliptic\Math\MathFactory;
 use Famoser\Elliptic\Math\SWUnsafeMath;
 use Famoser\Elliptic\Primitives\Curve;
 use Famoser\Elliptic\Primitives\Point;
@@ -15,17 +18,34 @@ use PHPUnit\Framework\TestCase;
 
 class SECSerializerTest extends TestCase
 {
-    private static function createSerializer(Curve $curve, SECEncoding $preferredEncoding): SECSerializer
+    public static function curves(): array
     {
-        $math = new SWUnsafeMath($curve);
-        $decoder = new SWPointDecoder($curve);
-        return new SECSerializer($math, $decoder, $preferredEncoding);
+        $curve = new CurveRepository();
+        $math = new MathFactory($curve);
+
+        return [
+            [$math, SEC2CurveFactory::secp256r1()],
+            [$math, BernsteinCurveFactory::curve25519()],
+            [$math, BernsteinCurveFactory::edwards25519()],
+            [$math, BernsteinCurveFactory::edwards448()],
+        ];
+    }
+    /**
+     * @dataProvider curves
+     */
+    public function testCreateSerializer(MathFactory $factory, Curve $curve): void
+    {
+        $math = $factory->createUnsafeMath($curve);
+        $serializer = SECSerializer::createFromMath($math);
+
+        $this->assertTrue(strlen($serializer->serialize($curve->getG())) > 0);
     }
 
     public function testCompressedPoint(): void
     {
         $curve = SEC2CurveFactory::secp192r1();
-        $serializer = self::createSerializer($curve, SECEncoding::COMPRESSED);
+        $math = new SWUnsafeMath($curve);
+        $serializer = SECSerializer::createFromMath($math, SECEncoding::COMPRESSED);
 
         $expectedPoint = $curve->getG();
         $serializedPoint = $serializer->serialize($expectedPoint);
@@ -42,7 +62,8 @@ class SECSerializerTest extends TestCase
     public function testUncompressedPoint(): void
     {
         $curve = SEC2CurveFactory::secp192r1();
-        $serializer = self::createSerializer($curve, SECEncoding::UNCOMPRESSED);
+        $math = new SWUnsafeMath($curve);
+        $serializer = SECSerializer::createFromMath($math, SECEncoding::UNCOMPRESSED);
 
         $expectedPoint = $curve->getG();
         $serializedPoint = $serializer->serialize($expectedPoint);
@@ -55,8 +76,7 @@ class SECSerializerTest extends TestCase
     {
         $curve = SEC2CurveFactory::secp192r1();
         $math = new SWUnsafeMath($curve);
-        $decoder = new SWPointDecoder($curve);
-        $serializer = new SECSerializer($math, $decoder);
+        $serializer = SECSerializer::createFromMath($math);
 
         $infinity = $math->getIdentity();
         $serializedPoint = $serializer->serialize($infinity);
@@ -68,8 +88,9 @@ class SECSerializerTest extends TestCase
     public static function invalidPoints(): array
     {
         $curve = SEC2CurveFactory::secp192r1();
-        $serializer = self::createSerializer($curve, SECEncoding::UNCOMPRESSED);
-        $compressedSerializer = self::createSerializer($curve, SECEncoding::COMPRESSED);
+        $math = new SWUnsafeMath($curve);
+        $serializer = SECSerializer::createFromMath($math, SECEncoding::UNCOMPRESSED);
+        $compressedSerializer = SECSerializer::createFromMath($math, SECEncoding::COMPRESSED);
 
         $expectedPoint = $curve->getG();
         $serializedPoint = $serializer->serialize($expectedPoint);
@@ -95,12 +116,13 @@ class SECSerializerTest extends TestCase
     {
         // secp521r1 has 7 unused bits, hence x + p and y + p still fit
         $curve521 = SEC2CurveFactory::secp521r1();
+        $math = new SWUnsafeMath($curve521);
         $x = $curve521->getG()->x;
         $y = $curve521->getG()->y;
         $p = $curve521->getP();
 
-        $uncompressedSerializer = self::createSerializer($curve521, SECEncoding::UNCOMPRESSED);
-        $compressedSerializer = self::createSerializer($curve521, SECEncoding::COMPRESSED);
+        $uncompressedSerializer = SECSerializer::createFromMath($math, SECEncoding::UNCOMPRESSED);
+        $compressedSerializer = SECSerializer::createFromMath($math, SECEncoding::COMPRESSED);
         return [
             [$uncompressedSerializer, gmp_add($x, $p), $y], // x not reduced
             [$uncompressedSerializer, $p, $y], // x = p

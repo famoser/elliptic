@@ -5,6 +5,7 @@ namespace Famoser\Elliptic\Serializer;
 use Famoser\Elliptic\Math\MathInterface;
 use Famoser\Elliptic\Primitives\Point;
 use Famoser\Elliptic\Serializer\PointDecoder\PointDecoderException;
+use Famoser\Elliptic\Serializer\PointDecoder\PointDecoderFactory;
 use Famoser\Elliptic\Serializer\PointDecoder\PointDecoderInterface;
 use Famoser\Elliptic\Serializer\SEC\SECEncoding;
 
@@ -15,9 +16,14 @@ class SECSerializer
 {
     private readonly int $pointOctetLength;
 
-    public function __construct(private readonly MathInterface $math, private readonly PointDecoderInterface $pointDecoder, private readonly SECEncoding $preferredEncoding = SECEncoding::COMPRESSED)
+    public function __construct(private readonly MathInterface $math, private readonly PointDecoderInterface $pointDecoder, private readonly SECEncoding $encoding = SECEncoding::COMPRESSED)
     {
         $this->pointOctetLength = (int) ceil((float) strlen(gmp_strval($this->math->getCurve()->getP(), 2)) / 8);
+    }
+
+    public static function createFromMath(MathInterface $math, SECEncoding $encoding = SECEncoding::COMPRESSED): self
+    {
+        return new self($math, PointDecoderFactory::createPointDecoder($math), $encoding);
     }
 
     /**
@@ -75,7 +81,7 @@ class SECSerializer
             return '00';
         }
 
-        return match ($this->preferredEncoding) {
+        return match ($this->encoding) {
             SECEncoding::COMPRESSED => $this->serializeCompressed($point),
             SECEncoding::UNCOMPRESSED => $this->serializeUncompressed($point)
         };
