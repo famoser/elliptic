@@ -86,6 +86,12 @@ class BernsteinTest extends TestCase
         yield [$math, $curve, $mapping, $targetCurve];
 
         $curve = BernsteinCurveFactory::curve448();
+        $mapping = BernsteinCurveFactory::curve448ToEdwards();
+        $targetCurve = BernsteinCurveFactory::curve448Edwards();
+        $math = new MG_ED_Math($curve, $mapping, $targetCurve);
+        yield [$math, $curve, $mapping, $targetCurve];
+
+        $curve = BernsteinCurveFactory::curve448();
         $mapping = BernsteinCurveFactory::curve448ToEdwardsNegated();
         $targetCurve = BernsteinCurveFactory::curve448EdwardsNegated();
         $math = new MG_ED_Math($curve, $mapping, $targetCurve);
