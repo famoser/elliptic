@@ -129,7 +129,7 @@ However, small points remain detectable, hence `paragonie/phpecc` is also not co
 - No other clusters, but likely because testset is too small / has no special cases
 
 `EDMath`:
-- 28.2 - 28.5 main cluster with variance of 0.2
+- 28.1 - 28.5 main cluster with variance of 0.3
 - No other clusters, but likely because testset is too small / has no special cases
 
 
