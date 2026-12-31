@@ -3,7 +3,7 @@
 namespace Famoser\Elliptic\Math;
 
 use Famoser\Elliptic\Math\Calculator\TwEDUnsafeCalculator;
-use Famoser\Elliptic\Math\Traits\MathTrait;
+use Famoser\Elliptic\Math\Traits\CalculatorTrait;
 use Famoser\Elliptic\Primitives\Curve;
 
 /**
@@ -11,7 +11,7 @@ use Famoser\Elliptic\Primitives\Curve;
  */
 class TwEDUnsafeMath extends AbstractMath
 {
-    use MathTrait;
+    use CalculatorTrait;
 
     private readonly TwEDUnsafeCalculator $calculator;
 

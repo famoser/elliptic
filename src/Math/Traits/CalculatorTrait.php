@@ -4,7 +4,7 @@ namespace Famoser\Elliptic\Math\Traits;
 
 use Famoser\Elliptic\Primitives\Point;
 
-trait MathTrait
+trait CalculatorTrait
 {
     public function isIdentity(Point $point): bool
     {

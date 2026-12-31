@@ -3,7 +3,7 @@
 namespace Famoser\Elliptic\Math;
 
 use Famoser\Elliptic\Math\Calculator\SW_ANeg3_Calculator;
-use Famoser\Elliptic\Math\Traits\NativeMathTrait;
+use Famoser\Elliptic\Math\Traits\NativeCalculatorTrait;
 use Famoser\Elliptic\Primitives\Curve;
 
 /**
@@ -13,7 +13,7 @@ use Famoser\Elliptic\Primitives\Curve;
  */
 class SW_ANeg3_Math extends AbstractMath
 {
-    use NativeMathTrait;
+    use NativeCalculatorTrait;
 
     private readonly SW_ANeg3_Calculator $calculator;
 

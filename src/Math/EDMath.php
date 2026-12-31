@@ -3,7 +3,7 @@
 namespace Famoser\Elliptic\Math;
 
 use Famoser\Elliptic\Math\Calculator\EDCalculator;
-use Famoser\Elliptic\Math\Traits\NativeMathTrait;
+use Famoser\Elliptic\Math\Traits\NativeCalculatorTrait;
 use Famoser\Elliptic\Primitives\Curve;
 
 /**
@@ -11,7 +11,7 @@ use Famoser\Elliptic\Primitives\Curve;
  */
 class EDMath extends AbstractMath
 {
-    use NativeMathTrait;
+    use NativeCalculatorTrait;
 
     private readonly EDCalculator $calculator;
 
