@@ -61,7 +61,7 @@ class CurveRepository
         'nistp521' => 'secp521r1',
 
         /** source: https://www.rfc-editor.org/rfc/rfc7748.html */
-        'golilocks' => 'edwards448',
+        'goldilocks' => 'edwards448',
     ];
 
     /**
