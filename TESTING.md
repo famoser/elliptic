@@ -62,8 +62,9 @@ It holds that:
 | `curve25519`     | `MG_TwED_ANeg1_Math` | x25519(294)       |            |
 | `curve25519`     | `MGUnsafeMath`       | x25519(294)       |            |
 | `curve25519`     | `MGXCalculator`      | x25519(518)       |            |
-| `curve448`       | `MGUnsafeMath`       | x25519(264)       |            |
-| `curve448`       | `MGXCalculator`      | x25519(510)       |            |
+| `curve448`       | `MG_ED_Math`         | x448(263)         |            |
+| `curve448`       | `MGUnsafeMath`       | x448(263)         |            |
+| `curve448`       | `MGXCalculator`      | x448(510)         |            |
 | `ed25519`        | `TwEDUnsafeMath`     | eddsa(145)        |            |
 | `ed25519`        | `TwED_ANeg1_Math`    | eddsa(145)        |            |
 | `ed448`          | `EDUnsafeMath`       | 448(86)           |            |
@@ -248,6 +249,5 @@ Correctness:
 - In the JacobiCoordinator, how to handle a non-invertible Z properly? (and in the bilinear mappings)
 - In the Coordinators, how to detect/handle infinity?
 - Reducing factors before montgomery ladder; correct to reduce by N*h?
-- MG_ED math is wrong; "better" if cofactor is set to 1. Why & what could be the problem?
 - When recovering a point, use jacobi symbol to check for square root (beforehand), or check x² = alpha (afterwards)?
 - Measure power side channels by reading core voltage (e.g. `MSR_PERF_STATUS` on Intel); read from `/dev/cpu/0/msr` with `while true; do sleep 0.1; dd if=msr bs=8 count=1 status=none | xxd; done`
