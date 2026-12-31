@@ -26,16 +26,16 @@ class MathRecoder implements MathInterface
         return $this->math->getCurve();
     }
 
-    public function isInfinity(Point $point): bool
+    public function isIdentity(Point $point): bool
     {
         $this->operations[$this->context][] = ['isInfinity', [$point]];
-        return $this->math->isInfinity($point);
+        return $this->math->isIdentity($point);
     }
 
-    public function getInfinity(): Point
+    public function getIdentity(): Point
     {
         $this->operations[$this->context][] = ['getInfinity'];
-        return $this->math->getInfinity();
+        return $this->math->getIdentity();
     }
 
     public function double(Point $a): Point

@@ -58,11 +58,11 @@ class SECSerializerTest extends TestCase
         $decoder = new SWPointDecoder($curve);
         $serializer = new SECSerializer($math, $decoder);
 
-        $infinity = $math->getInfinity();
+        $infinity = $math->getIdentity();
         $serializedPoint = $serializer->serialize($infinity);
         $actualPoint = $serializer->deserialize($serializedPoint);
 
-        $this->assertTrue($math->isInfinity($actualPoint));
+        $this->assertTrue($math->isIdentity($actualPoint));
     }
 
     public static function invalidPoints(): array

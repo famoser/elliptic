@@ -17,7 +17,7 @@ trait JacobiCoordinator
     {
         // for Z = 1, it holds that X = x and Y = y
         if (gmp_cmp($point->x, 0) === 0 && gmp_cmp($point->y, 0) === 0) {
-            return $this->getInfinity();
+            return $this->getIdentity();
         }
 
         return new JacobiPoint($point->x, $point->y, gmp_init(1));
@@ -28,12 +28,12 @@ trait JacobiCoordinator
         return $this->recoverAffinePoint($nativePoint->X, $nativePoint->Y, $nativePoint->Z);
     }
 
-    public function getInfinity(): JacobiPoint
+    public function getIdentity(): JacobiPoint
     {
         return new JacobiPoint(gmp_init(0), gmp_init(1), gmp_init(0));
     }
 
-    public function isInfinity(JacobiPoint $point): bool
+    public function isIdentity(JacobiPoint $point): bool
     {
         return gmp_cmp($point->Z, 0) === 0;
     }

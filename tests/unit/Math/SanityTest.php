@@ -138,7 +138,7 @@ class SanityTest extends TestCase
         $actual = $math->mulG(gmp_sub($curve->getN(), 1));
         $actual = $math->add($actual, $curve->getG());
 
-        $this->assertTrue($math->isInfinity($actual));
+        $this->assertTrue($math->isIdentity($actual));
     }
 
     /**
@@ -148,13 +148,13 @@ class SanityTest extends TestCase
     {
         $curve = $math->getCurve();
 
-        if (gmp_cmp($math->getInfinity()->y, gmp_init(0)) !== 0) {
+        if (gmp_cmp($math->getIdentity()->y, gmp_init(0)) !== 0) {
             $this->markTestSkipped("Different infinity point representation as assumed for this test.");
         }
 
         $negativeG = new Point($curve->getG()->x, gmp_mod(gmp_neg($curve->getG()->y), $curve->getP()));
         $actual = $math->add($curve->getG(), $negativeG);
 
-        $this->assertTrue($math->isInfinity($actual));
+        $this->assertTrue($math->isIdentity($actual));
     }
 }

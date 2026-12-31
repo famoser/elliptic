@@ -17,7 +17,7 @@ trait ProjectiveCoordinator
     {
         // for Z = 1, it holds that X = x and Y = y
         if (gmp_cmp($point->x, 0) === 0 && gmp_cmp($point->y, 1) === 0) {
-            return $this->getInfinity();
+            return $this->getIdentity();
         }
 
         return new ProjectiveCoordinates($point->x, $point->y, gmp_init(1));
@@ -28,12 +28,12 @@ trait ProjectiveCoordinator
         return $this->recoverAffinePoint($nativePoint->X, $nativePoint->Y, $nativePoint->Z);
     }
 
-    public function getInfinity(): ProjectiveCoordinates
+    public function getIdentity(): ProjectiveCoordinates
     {
         return new ProjectiveCoordinates(gmp_init(0), gmp_init(1), gmp_init(1));
     }
 
-    public function isInfinity(ProjectiveCoordinates $point): bool
+    public function isIdentity(ProjectiveCoordinates $point): bool
     {
         return gmp_cmp($point->Y, $point->Z) === 0 && gmp_cmp($point->Y, 0) !== 0;
     }

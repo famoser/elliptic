@@ -37,11 +37,11 @@ class SwapTest extends TestCase
     {
         $calculator = new $class($curve);
 
-        if (method_exists($calculator, 'getInfinity') && method_exists($calculator, 'conditionalSwap')) {
+        if (method_exists($calculator, 'getIdentity') && method_exists($calculator, 'conditionalSwap')) {
             $basepoint = method_exists($calculator, 'affineToNative') ? $calculator->affineToNative($curve->getG()) : $curve->getG();
-            $infinity = $calculator->getInfinity();
+            $infinity = $calculator->getIdentity();
 
-            $sInfinity = $calculator->getInfinity();
+            $sInfinity = $calculator->getIdentity();
             $sBasepoint = clone $basepoint;
             $calculator->conditionalSwap($sBasepoint, $sInfinity, 0);
             $this->assertGMPFieldsEqual($infinity, $sInfinity);

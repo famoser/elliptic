@@ -67,10 +67,10 @@ class BernsteinTest extends TestCase
 
         $res = $math->mulG(gmp_sub($curve->getN(), 1));
         $res = $math->add($res, $curve->getG());
-        $this->assertFalse($math->isInfinity($res));
+        $this->assertFalse($math->isIdentity($res));
 
         $res2 = $math->mul($res, gmp_init(2));
-        $this->assertTrue($math->isInfinity($res2));
+        $this->assertTrue($math->isIdentity($res2));
 
         $mapping = BernsteinCurveFactory::curve448ToEdwards();
         $curve448 = BernsteinCurveFactory::curve448();
@@ -110,10 +110,10 @@ class BernsteinTest extends TestCase
         $actualG = $mapping->reverse($math, $targetCurve->getG());
         $this->assertTrue($curve->getG()->equals($actualG));
 
-        $actualInfinity = $mapping->map($math, $math->getInfinity());
-        $this->assertTrue($math->isInfinity($actualInfinity));
+        $actualInfinity = $mapping->map($math, $math->getIdentity());
+        $this->assertTrue($math->isIdentity($actualInfinity));
 
-        $actualInfinity = $mapping->reverse($math, $math->getInfinity());
-        $this->assertTrue($math->isInfinity($actualInfinity));
+        $actualInfinity = $mapping->reverse($math, $math->getIdentity());
+        $this->assertTrue($math->isIdentity($actualInfinity));
     }
 }

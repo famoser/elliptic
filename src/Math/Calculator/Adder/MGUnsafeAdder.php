@@ -11,7 +11,7 @@ use Famoser\Elliptic\Primitives\Point;
  */
 trait MGUnsafeAdder
 {
-    use UnsafeAdderTrait;
+    use UnsafeSECAdderTrait;
 
     private function addRule4(Point $a, Point $b): Point
     {
@@ -50,7 +50,7 @@ trait MGUnsafeAdder
     private function doubleRule5(Point $a): Point
     {
         if (gmp_cmp($a->y, 0) === 0) {
-            return $this->getInfinity();
+            return $this->getIdentity();
         }
 
         // rule 5 (note that a / b = a * b^-1)

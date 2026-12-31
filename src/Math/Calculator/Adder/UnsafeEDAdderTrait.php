@@ -6,17 +6,17 @@ use Famoser\Elliptic\Primitives\Point;
 
 /**
  * Rules inspired by https://www.secg.org/SEC1-Ver-1.0.pdf (2.2.1)
- * But rule 3 is excluded, as the negation rule does not apply to 01 infinity curves (twisted edwards, edwards)
+ * But rule 3 is excluded, as the negation rule does not apply to edwards curves (twisted edwards, edwards)
  *
  */
-trait Unsafe01AdderTrait
+trait UnsafeEDAdderTrait
 {
     public function add(Point $a, Point $b): Point
     {
         // rule 1 & 2
-        if ($this->isInfinity($a)) {
+        if ($this->isIdentity($a)) {
             return clone $b;
-        } elseif ($this->isInfinity($b)) {
+        } elseif ($this->isIdentity($b)) {
             return clone $a;
         }
 

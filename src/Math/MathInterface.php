@@ -9,8 +9,8 @@ interface MathInterface
 {
     public function getCurve(): Curve;
 
-    public function isInfinity(Point $point): bool;
-    public function getInfinity(): Point;
+    public function isIdentity(Point $point): bool;
+    public function getIdentity(): Point;
 
     public function add(Point $a, Point $b): Point;
     public function double(Point $a): Point;

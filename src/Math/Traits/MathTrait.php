@@ -6,14 +6,14 @@ use Famoser\Elliptic\Primitives\Point;
 
 trait MathTrait
 {
-    public function isInfinity(Point $point): bool
+    public function isIdentity(Point $point): bool
     {
-        return $this->calculator->isInfinity($point);
+        return $this->calculator->isIdentity($point);
     }
 
-    public function getInfinity(): Point
+    public function getIdentity(): Point
     {
-        return $this->calculator->getInfinity();
+        return $this->calculator->getIdentity();
     }
 
     public function add(Point $a, Point $b): Point

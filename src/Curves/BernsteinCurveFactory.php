@@ -65,7 +65,7 @@ class BernsteinCurveFactory
 
             // if x is 0, short-cut to resolve y = 1 (following the normal flow would choose the other y^2 root)
             if (gmp_cmp($x, 0) === 0) {
-                return $edwardsMath->getInfinity();
+                return $edwardsMath->getIdentity();
             }
 
             $y = $field->mul(
@@ -83,7 +83,7 @@ class BernsteinCurveFactory
         $reverse = static function (MathInterface $montgomeryMath, Point $point) use ($field, $squareRootOfMinus486664) {
             $divisor = $field->sub(gmp_init(1), $point->y);
             if (gmp_cmp($divisor, 0) === 0) {
-                return $montgomeryMath->getInfinity();
+                return $montgomeryMath->getIdentity();
             }
 
             $u = $field->mul(
@@ -183,7 +183,7 @@ class BernsteinCurveFactory
         $map = static function (MathInterface $edwardsMath, Point $point) use ($field, $squareRootOf15634) {
             // infinity has no affine representation on montgomery curves; we use (0, 1), which is not on the curve
             if (gmp_cmp($point->x, 0) === 0 && gmp_cmp($point->y, 1) === 0) {
-                return $edwardsMath->getInfinity();
+                return $edwardsMath->getIdentity();
             }
 
             $x = $field->mul(
@@ -207,7 +207,7 @@ class BernsteinCurveFactory
         $reverse = static function (MathInterface $montgomeryMath, Point $point) use ($field, $squareRootOf15634) {
             $divisor = $field->sub($point->y, gmp_init(1));
             if (gmp_cmp($divisor, 0) === 0) {
-                return $montgomeryMath->getInfinity();
+                return $montgomeryMath->getIdentity();
             }
 
             $u = $field->mul(
@@ -260,7 +260,7 @@ class BernsteinCurveFactory
         // (u, v) = ((y-1)/(y+1), sqrt(156324)*u/x)
         $reverse = static function (MathInterface $montgomeryMath, Point $point) use ($field, $squareRootOf15634) {
             if (gmp_cmp($point->x, 0) === 0) {
-                return $montgomeryMath->getInfinity();
+                return $montgomeryMath->getIdentity();
             }
             // note: if x != 0, then y != -1
 
