@@ -60,7 +60,7 @@ class SECSerializerTest extends TestCase
         $serializedPoint = $serializer->serialize($infinity);
         $actualPoint = $serializer->deserialize($serializedPoint);
 
-        $this->assertTrue($actualPoint->equals($infinity));
+        $this->assertTrue($math->isInfinity($actualPoint));
     }
 
     public static function invalidPoints(): array

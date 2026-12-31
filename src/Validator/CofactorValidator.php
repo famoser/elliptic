@@ -20,7 +20,7 @@ class CofactorValidator
     {
         $res = $this->math->mulH($point);
 
-        return $res->equals($this->math->getInfinity());
+        return $this->math->isInfinity($res);
     }
 
     public function isInBasepointTorsion(Point $point): bool
@@ -28,6 +28,6 @@ class CofactorValidator
         $res = $this->math->mul($point, gmp_sub($this->math->getCurve()->getN(), 1));
 
         $expectedInfinity = $this->math->add($res, $point);
-        return $expectedInfinity->equals($this->math->getInfinity());
+        return $this->math->isInfinity($expectedInfinity);
     }
 }
