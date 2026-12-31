@@ -55,8 +55,8 @@ class EcdhAsnTest extends TestCase
     public function testBrainpoolP224r1(string $comment, string $public, string $private, string $shared, string $result, array $flags): void
     {
         // we do not test the DER deserialization; hence these are fine
-        if (str_contains($comment, "a point shared with brainpoolP224r1") || str_contains($comment, "The point of the public key is a valid on brainpoolP224r1")) {
-            $result = WycheProofConstants::RESULT_VALID;
+        if (str_contains($comment, "key is a valid on brainpoolP224r1") || str_contains($comment, "a point shared with brainpoolP224r1")) {
+            $this->markTestSkipped("We do not test DER deserialization");
         }
 
         if (str_contains($comment, 'using secp224r1') || str_contains($comment, 'using secp224k1') || str_contains($comment, 'public key on isomorphic curve brainpoolP224t1')) {
@@ -80,8 +80,8 @@ class EcdhAsnTest extends TestCase
     public function testBrainpoolP256r1(string $comment, string $public, string $private, string $shared, string $result, array $flags): void
     {
         // we do not test the DER deserialization; hence these are fine
-        if (str_contains($comment, "a point shared with brainpoolP256r1") || str_contains($comment, "The point of the public key is a valid on brainpoolP256r1")) {
-            $result = WycheProofConstants::RESULT_VALID;
+        if (str_contains($comment, "key is a valid on brainpoolP256r1") || str_contains($comment, "a point shared with brainpoolP256r1")) {
+            $this->markTestSkipped("We do not test DER deserialization");
         }
 
         if (str_contains($comment, 'using secp256r1') || str_contains($comment, 'using secp256k1') || str_contains($comment, 'public key on isomorphic curve brainpoolP256t1')) {
