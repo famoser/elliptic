@@ -228,6 +228,13 @@ class BernsteinCurveFactory
         return new BirationalMap($map, $reverse);
     }
 
+    /**
+     * The map as specified in RFC 7748.
+     *
+     * Do not use this map to do math on the target curve: The formula sends infinity to (0, -1), instead of the neutral element (0, 1).
+     * Hence, the map does not preserve the group structure (e.g. double will return a wrong result).
+     * Use curve448ToEdwardsNegated() instead.
+     */
     public static function curve448ToEdwards(): BirationalMap
     {
         $p = gmp_init('FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFE FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF', 16);
@@ -322,7 +329,7 @@ class BernsteinCurveFactory
       281645695073672344430481787759340633221708391583424041788924124567
       700732', 10);
         // RFC 7748 defines -y here. However, that point has order 2*N, as it includes the 2-torsion point (0, -1).
-        // The negated y gives the point of order N; consistent with the map in curve448ToEdwards().
+        // The negated y gives the point of order N; consistent with the map in curve448ToEdwardsNegated().
         $y = gmp_init('363419362147803445274661903944002267176820680343659030140745099
       590306164083365386343198191849338272965044442230921818680526749009
       182721', 10);
