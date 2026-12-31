@@ -15,7 +15,7 @@ class ClampedMathTest extends TestCase
         $clamped = new ClampedMath($math);
 
         $withinClamp0 = [
-            $math->getIdentity(),
+            $clamped->getIdentity(),
             $clamped->mulG(gmp_init(0)),
             $clamped->mulG(gmp_init(1)),
             $clamped->mulG(gmp_init(3)),
@@ -27,7 +27,7 @@ class ClampedMathTest extends TestCase
         }
 
         $withinClamp1 = [
-            $math->mulH($math->getCurve()->getG()),
+            $clamped->mulH($clamped->getCurve()->getG()),
             $clamped->mulG(gmp_init(8)),
             $clamped->mulG(gmp_init(9)),
             $clamped->mulG(gmp_init(11)),
@@ -37,5 +37,20 @@ class ClampedMathTest extends TestCase
         for ($i = 1; $i < count($withinClamp1); $i++) {
             $this->assertTrue($withinClamp1[$i - 1]->equals($withinClamp1[$i]));
         }
+    }
+
+    public function testWrapsMath(): void
+    {
+        $curve = BernsteinCurveFactory::curve25519();
+        $G = $curve->getG();
+
+        $math = new MGUnsafeMath($curve);
+        $clamped = new ClampedMath($math);
+
+        $this->assertTrue($clamped->add($G, $G)->equals($math->add($G, $G)));
+        $this->assertTrue($clamped->double($G)->equals($math->double($G)));
+        $this->assertTrue($clamped->getIdentity()->equals($math->getIdentity()));
+        $this->assertEquals($clamped->isIdentity($G), $math->isIdentity($G));
+        $this->assertTrue($clamped->isIdentity($clamped->getIdentity()), $math->isIdentity($math->getIdentity()));
     }
 }
