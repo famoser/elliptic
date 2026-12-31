@@ -7,11 +7,11 @@ Until full release:
 - recheck all ignored tests.
 
 Correctness:
-- In the JacobiCoordinator, how to handle a non-invertible Z properly? (and in the bilinear mappings)
-- bilinear reverse for curve25519: why does it not divide by 0?
+- In the Coordinators, especially `XYZCoordinatorTrait`, how to handle non-invertible Z properly? And is the identity mapping correct?
+- In the bilinear mappings, is the identity correctly mapped? Also check that the bilinear reverse for curve25519 can never divide by 0?
 
 Next major milestones:
+- RFC7784: provide cofactor utils (detect non-canonical encoding, eliminate cofactor)
 - add weil pairing
 - add SEC deprecated curves (kobliz), as sometimes still used
 - add ristretto
-- RFC7784: provide cofactor utils (detect non-canonical encoding, eliminate cofactor)
