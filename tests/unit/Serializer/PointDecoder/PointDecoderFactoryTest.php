@@ -42,7 +42,8 @@ class PointDecoderFactoryTest extends TestCase
         $math = $factory->createUnsafeMath($curve);
         $pointDecoder = PointDecoderFactory::createPointDecoder($math);
 
-        $this->assertInstanceOf(Point::class, $pointDecoder->fromXCoordinate($curve->getG()->x));
+        $point = $pointDecoder->fromCoordinates($curve->getG()->x, $curve->getG()->y);
+        $this->assertTrue($curve->getG()->equals($point));
     }
 
     /**
