@@ -18,7 +18,8 @@ while (true) {
     try {
         $uCoordinate = $deserializer->decodeUCoordinate($randomPoint, 255);
         $point = $decoder->fromXCoordinate($uCoordinate, true);
-        $basepoint = $math->mul($point, $curve->getN());
+        $basepoint = $math->mul($point, gmp_sub($curve->getN(), 1));
+        $basepoint = $math->add($point, $basepoint);
 
         $basepointKnown = false;
         foreach ($knownBasepoints as $knownBasepoint) {
