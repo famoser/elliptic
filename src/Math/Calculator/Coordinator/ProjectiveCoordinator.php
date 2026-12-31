@@ -35,6 +35,7 @@ trait ProjectiveCoordinator
 
     public function isIdentity(ProjectiveCoordinates $point): bool
     {
-        return gmp_cmp($point->Y, $point->Z) === 0 && gmp_cmp($point->Y, 0) !== 0;
+        // (0, \lambda, \lambda) for \lambda != 0
+        return gmp_cmp($point->X, 0) === 0 && gmp_cmp($point->Y, $point->Z) === 0 && gmp_cmp($point->Y, 0) !== 0;
     }
 }

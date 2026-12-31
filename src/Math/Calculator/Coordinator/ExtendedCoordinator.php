@@ -37,6 +37,7 @@ trait ExtendedCoordinator
 
     public function isIdentity(ExtendedCoordinates $point): bool
     {
-        return gmp_cmp($point->Y, $point->Z) === 0 && gmp_cmp($point->Y, 0) !== 0;
+        // (0, \lambda, \lambda, 0) for \lambda != 0
+        return gmp_cmp($point->X, 0) === 0 && gmp_cmp($point->Y, $point->Z) === 0 && gmp_cmp($point->Y, 0) !== 0 && gmp_cmp($point->T, 0) === 0;
     }
 }
