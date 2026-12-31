@@ -13,7 +13,7 @@ use Famoser\Elliptic\Primitives\Curve;
 abstract class AbstractCalculator implements CalculatorInterface
 {
     protected readonly PrimeField $field;
-    protected readonly PrimeField $nhField;
+    protected readonly PrimeField $nField;
 
     public function __construct(protected readonly Curve $curve)
     {
@@ -28,6 +28,6 @@ abstract class AbstractCalculator implements CalculatorInterface
          * as H is 1 for all curves except bernsteins, it does not make a difference for all other curves
          * therefore, we keep it here at N*H
          */
-        $this->nhField = new PrimeField(gmp_mul($curve->getN(), $curve->getH()));
+        $this->nField = new PrimeField($curve->getN());
     }
 }

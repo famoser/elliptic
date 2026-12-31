@@ -65,7 +65,8 @@ class BernsteinTest extends TestCase
         $curve = BernsteinCurveFactory::curve448Edwards();
         $math = new EDUnsafeMath($curve);
 
-        $res = $math->mulG($curve->getN());
+        $res = $math->mulG(gmp_sub($curve->getN(), 1));
+        $res = $math->add($res, $curve->getG());
         $this->assertFalse($res->equals($math->getInfinity()));
 
         $res2 = $math->mul($res, gmp_init(2));

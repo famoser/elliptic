@@ -68,15 +68,17 @@ class XdhTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $sharedSecretBaseline = $unsafeMath->mul($publicPoint, $decodedPrivate);
+        $rfc = $rfcMath->mul($publicPoint->x, $decodedPrivate);
+
+        $decodedPrivate = gmp_div($decodedPrivate, $curve->getH()); // cofactor clearing
+        $sharedSecretBaseline = $unsafeMath->mul($unsafeMath->mulH($publicPoint), $decodedPrivate);
         try {
-            $sharedSecret = $math->mul($publicPoint, $decodedPrivate);
+            $sharedSecret = $math->mul($math->mulH($publicPoint), $decodedPrivate);
         } catch (\TypeError) {
             $this->assertNotEquals($result, WycheProofConstants::RESULT_VALID);
             return;
         }
 
-        $rfc = $rfcMath->mul($publicPoint->x, $decodedPrivate);
         $actualSharedSecret = $encoder->encodeUCoordinate($rfc, 255);
         $this->assertEquals($shared, $actualSharedSecret);
 
@@ -138,15 +140,17 @@ class XdhTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $sharedSecretBaseline = $unsafeMath->mul($publicPoint, $decodedPrivate);
+        $rfc = $rfcMath->mul($publicPoint->x, $decodedPrivate);
+
+        $decodedPrivate = gmp_div($decodedPrivate, $curve->getH()); // cofactor clearing
+        $sharedSecretBaseline = $unsafeMath->mul($unsafeMath->mulH($publicPoint), $decodedPrivate);
         try {
-            $sharedSecret = $math->mul($publicPoint, $decodedPrivate);
+            $sharedSecret = $math->mul($math->mulH($publicPoint), $decodedPrivate);
         } catch (\TypeError) {
             $this->assertNotEquals($result, WycheProofConstants::RESULT_VALID);
             return;
         }
 
-        $rfc = $rfcMath->mul($publicPoint->x, $decodedPrivate);
         $this->assertEquals(0, gmp_cmp($rfc, $sharedSecretBaseline->x));
         if (gmp_cmp($rfc, 0) === 0) {
             $this->assertTrue($math->isInfinity($sharedSecret));
