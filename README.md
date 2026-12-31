@@ -46,7 +46,7 @@ All curves, except the `secp*k1` and the `brainpool*r1` variants, have hardened 
 | `MGXCalculator` (`mul` only) | `curve25519`, `curve448`                               | :white_check_mark:  | :warning::warning::warning: | 1       |
 | `MG_TwED_ANeg1_Math`         | `curve25519`                                           | :white_check_mark:  | :warning:                   | 2.5     |
 | `TwED_ANeg1_Math`            | `edwards25519`                                         | :white_check_mark:  | :grey_question:             | 2.5     |
-| `EDMath`                     | `edwards448`, `curve448Edwards`                        | :white_check_mark:  | :grey_question:             | 2       |
+| `EDMath`                     | `edwards448`                                           | :white_check_mark:  | :grey_question:             | 2       |
 | `MG_ED_Math`                 | `curve448`                                             | :white_check_mark:                 | :grey_question:             | 2       |
 
 Hardened:
@@ -58,11 +58,3 @@ Runtime:
 - Denoted is execution time of mul in some unit; hence lower is better.
 - `MGXCalculator` performs best, but is no full math implementation (no `double`, no `add`).
 - The unsafe variants of SW are 2x faster, the unsafe variant of MG is 1.5x faster.
-
-
-## Project context
-
-This library is part of a larger effort:
-- Provide low-level library that executes math on elliptic curves (this project)
-- Provide elliptic-crypto library which exposes general cryptographic primitives (signatures, encryptions and zero-knowledge proofs) (in development [here](https://github.com/caterpillar-voting))
-- Provide more specialized libraries for more exotic cryptographic primitives (verifiable shuffle) (in development [here](https://github.com/caterpillar-voting))

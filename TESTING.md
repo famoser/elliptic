@@ -20,7 +20,6 @@ Overview:
 Result:
 - Over every curve and on every math, all these tests are executed successfully
 - Exception: Math soundness tests of `TwED_ANeg1_Math` and `MG_TwED_ANeg1_Math` fail (but integration tests succeed)
-- Exception: Third-party integration tests of `MG_ED_Math` fail (hence `curve448Edwards` remains untested, too)
 
 
 ### Third-Party Integration tests
@@ -35,7 +34,7 @@ We choose which testset to execute as follows, mainly to ease maintenance:
 
 It holds that:
 - Over every curve and on every math, at least one full testset is executed
-- Exception: Test of `MG_ED_Math` fails (hence also `curve448Edwards` remains untested)
+- Exception: The `curve448Edwards` remains untested as the order from the RFC is wrong.
 
 | Curve            | Math                 | WycheProof        | Rooterberg |
 |------------------|----------------------|-------------------|------------|
