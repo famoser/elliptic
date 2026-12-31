@@ -124,7 +124,7 @@ class BernsteinCurveFactory
         $cofactor = gmp_init(8);
 
         /**
-         * infinity points for the G[8] torsion
+         * identity points for the G[8] torsion
          * ['0', '1'],
          * ['0', '7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec'],
          * ['547cdb7fb03e20f4d4b2ff66c2042858d0bce7f952d01b873b11e4d8b5f15f3d', '0'],
@@ -356,7 +356,7 @@ class BernsteinCurveFactory
         $cofactor = gmp_init(4);
 
         /**
-         * infinity points for the G[4] torsion
+         * identity points for the G[4] torsion
          * (0,1)
          * (1,0)
          * (0,fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffffe)

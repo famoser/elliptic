@@ -27,7 +27,7 @@ class CofactorValidator
     {
         $res = $this->math->mul($point, gmp_sub($this->math->getCurve()->getN(), 1));
 
-        $expectedInfinity = $this->math->add($res, $point);
-        return $this->math->isIdentity($expectedInfinity);
+        $expectedIdentity = $this->math->add($res, $point);
+        return $this->math->isIdentity($expectedIdentity);
     }
 }
