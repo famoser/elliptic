@@ -17,7 +17,7 @@ use Famoser\Elliptic\Primitives\Point;
  */
 class SWUnsafeCalculator extends AbstractCalculator
 {
-    use PointCoordinator;
+    use PointCoordinator; // The identity is equal to infinity, which is at (0,0)
     use SWUnsafeAdder;
     use PointSwapper;
 
@@ -30,6 +30,7 @@ class SWUnsafeCalculator extends AbstractCalculator
 
         // check allowed to use this calculator
         $check = $curve->getType() === CurveType::ShortWeierstrass;
+        $check &= gmp_cmp($curve->getB(), 0) !== 0; // B cannot be zero else (0,0) would be a valid solution / cannot represent infinity
         if (!$check) {
             throw new \AssertionError('Cannot use this calculator with the chosen curve.');
         }
