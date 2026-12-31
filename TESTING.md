@@ -91,7 +91,7 @@ Method:
 - We isolate the math operations (e.g. we do not measure hashing, point decoding, etc).
 - We do this multiple times, discarding the 50% slowest runs (we either keep all test-cases of a run, or discard it in its entirety).
 - We then cluster the test-cases according to their measured time, using the third-party test-cases to find reasons for non-const behaviour.
-- We assess visually the clusters, and document the resolution inside the cluster (i.e. what span a single test-case occupies)
+- We assess the clusters visually, and document the variance inside the cluster (i.e. what span a single test-case occupies)
 
 Result summary:
 - `UnsafeMath` implementations show clear and multiple clusters for small factors or 0-points
@@ -106,52 +106,52 @@ However, small points remain detectable, hence `paragonie/phpecc` is also not co
 #### Hardened Maths
 
 `SW_ANeg3_Math`
-- 19.5 - 20 main cluster with resolution of 0.1
+- 19.5 - 20 main cluster with variance of 0.1
 - 19.4 for point = 0
 - 19 for factor = smallish
 - 18 for factor = 0
 
 `SW_QT_ANeg3_Math`:
-- 19.6 - 20.1 main cluster with resolution of 0.1
+- 19.6 - 20.1 main cluster with variance of 0.1
 - 19.4 for point with lots of zeros (e.g. 2^128)
 - 18.5 for factor = 32 bits
 - 17.8 for factor = 0
 
 `MGXCalculator`:
-- 6.3 - 6.6 main cluster with resolution of 0.03
+- 6.3 - 6.6 main cluster with variance of 0.03
 - 5.5 for low order u
 
 `MG_TwED_ANeg1_Math`:
-- 17.5 - 17.8 main cluster with resolution of 0.2
+- 17.5 - 17.8 main cluster with variance of 0.2
 - 17.3 for public key with low order / many zeros
 
 `TwED_ANeg3_Math`:
-- 17.4 - 17.7 main cluster with resolution of 0.1
+- 17.4 - 17.7 main cluster with variance of 0.1
 - No other clusters, but likely because testset is too small / has no special cases
 
 `EDMath`:
-- 28.2 - 28.5 main cluster with resolution of 0.2
+- 28.2 - 28.5 main cluster with variance of 0.2
 - No other clusters, but likely because testset is too small / has no special cases
 
 
 #### Unsafe maths
 
 `SWUnsafeMath`:
-- 7.5 - 8 main cluster with resolution 0.1
+- 7.5 - 8 main cluster with variance 0.1
 - 6 for factor = smallish
 - 4.5 for factor = 1
 
 `MGUnsafeMath`:
-- resolution is very low
+- variance is very low
 - 12.5 main cluster
 - 5.2, 7, 9 clear clusters for low order u
 
 `TwEDUnsafeMath`:
-- 15 - 15.4 main cluster with resolution of 0.1
+- 15 - 15.4 main cluster with variance of 0.1
 - No other clusters, but likely because testset is too small / has no special cases
 
 `EDUnsafeMath`:
-- 30.5 - 31 main cluster with resolution of 0.1
+- 30.5 - 31 main cluster with variance of 0.1
 - No other clusters, but likely because testset is too small / has no special cases
 
 
@@ -163,9 +163,9 @@ Method:
 - Outliers are removed (i.e. 25% of the slowest, and 25% of the fastest runs).
 
 Results:
-- The Montgomery curves are 2x as fast than the Short Weiherstrass at the same security level.
-- Using the `MGXCalculator` (only supports `mul` but no `add` or `double`) it is 4x as fast.
-- For Short Weiherstrass, the hardened math is around 2x slower, worse for big curves.
+- The Montgomery curves are 2x faster than the Short Weierstrass at the same security level.
+- The `MGXCalculator` (only supports `mul` but no `add` or `double`) is 4x faster.
+- For Short Weierstrass, the hardened math is around 2x slower, worse for big curves.
 - For Montgomery and Twisted Edwards, the hardened maths is around 20% slower.
 - For Edwards, the hardened math is around 20% faster.
 
@@ -175,7 +175,7 @@ The implementation strategy chosen by `phpecc` is more complex, and requires muc
 There is a slight positive effect towards hardening (see section before), but `phpecc` can still not be shown to be const-time.
 
 
-### Short Weiherstrasse with A=-3
+### Short Weierstrass with A=-3
 
 |                   | `SWUnsafeMath` | `SW_ANeg3_Math` |
 |-------------------|----------------|-----------------|
@@ -192,7 +192,7 @@ There is a slight positive effect towards hardening (see section before), but `p
 | `secp384r1`       | 0.172          | 0.390           |
 | `secp521r1`       | 0.261          | 0.563           |
 
-### Quadratic Twist to Short Weiherstrass with A=-3
+### Quadratic Twist to Short Weierstrass with A=-3
 
 |                   | `SWUnsafeMath` | `SW_QT_ANeg3_Math` |
 |-------------------|----------------|--------------------|
@@ -204,7 +204,7 @@ There is a slight positive effect towards hardening (see section before), but `p
 | `brainpoolP384r1` | 0.172          | 0.387              |
 | `brainpoolP512r1` | 0.249          | 0.537              |
 
-### Short Weiherstrass (general fallback)
+### Short Weierstrass (general fallback)
 
 |             | `SWUnsafeMath` |
 |-------------|----------------|
@@ -213,28 +213,28 @@ There is a slight positive effect towards hardening (see section before), but `p
 | `secp256k1` | 0.103          |
 
 
-## Montgomery with birational mapping to Twisted Edwards (A=-1)
+### Montgomery with birational mapping to Twisted Edwards (A=-1)
 
 |              | `MGUnsafeMath` | `MGXCalculator` | `MG_TwED_ANeg1_Math` |
 |--------------|----------------|-----------------|----------------------|
 | `curve25519` | 0.118          | 0.063           | 0.167                |
 
 
-## Montgomery with birational mapping to Edwards (A=1)
+### Montgomery with birational mapping to Edwards (A=1)
 
 |            | `MGUnsafeMath` | `MGXCalculator` | `MG_ED_Math` |
 |------------|----------------|-----------------|--------------|
 | `curve448` | 0.237          | 0.117           | 0.269        |
 
 
-## Twisted Edwards (A=-1)
+### Twisted Edwards (A=-1)
 
 |                | `TwEDUnsafeMath` | `TwED_ANeg1_Math` |
 |----------------|------------------|-------------------|
 | `edwards25519` | 0.147            | 0.168             |
 
 
-## Edwards
+### Edwards
 
 |                   | `EDUnsafeMath` | `EDMath` |
 |-------------------|----------------|----------|
