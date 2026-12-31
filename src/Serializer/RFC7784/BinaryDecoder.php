@@ -1,6 +1,6 @@
 <?php
 
-namespace Famoser\Elliptic\Serializer\Decoder;
+namespace Famoser\Elliptic\Serializer\RFC7784;
 
 /**
  * implements the decoding described in RFC 7784

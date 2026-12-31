@@ -4,7 +4,7 @@ namespace Famoser\Elliptic\Tests\Integration\RFC7784;
 
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Math\Calculator\MGXCalculator;
-use Famoser\Elliptic\Serializer\Decoder\RFC7784Decoder;
+use Famoser\Elliptic\Serializer\RFC7784Serializer;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -22,7 +22,7 @@ class MGXCalculatorTest extends TestCase
         $curve = BernsteinCurveFactory::curve25519();
         $calculator = new MGXCalculator($curve);
 
-        $decoder = new RFC7784Decoder();
+        $decoder = new RFC7784Serializer();
         $scalar = $decoder->decodeScalar25519($scalar);
         $u = $decoder->decodeUCoordinate($u, 255);
 
@@ -39,7 +39,7 @@ class MGXCalculatorTest extends TestCase
         $curve = BernsteinCurveFactory::curve448();
         $calculator = new MGXCalculator($curve);
 
-        $decoder = new RFC7784Decoder();
+        $decoder = new RFC7784Serializer();
         $scalar = $decoder->decodeScalar448($scalar);
         $u = $decoder->decodeUCoordinate($u, 448);
 
@@ -58,7 +58,7 @@ class MGXCalculatorTest extends TestCase
 
         $curve = BernsteinCurveFactory::curve25519();
         $calculator = new MGXCalculator($curve);
-        $decoder = new RFC7784Decoder();
+        $decoder = new RFC7784Serializer();
 
         $i = 0;
         $scalar = $startValue;
@@ -92,7 +92,7 @@ class MGXCalculatorTest extends TestCase
 
         $curve = BernsteinCurveFactory::curve448();
         $calculator = new MGXCalculator($curve);
-        $decoder = new RFC7784Decoder();
+        $decoder = new RFC7784Serializer();
 
         $i = 0;
         $scalar = $startValue;
