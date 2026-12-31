@@ -22,7 +22,7 @@ class EddsaCollectorFactory
         $signer = $createSigner($recoder);
         foreach ($fixtures as $key => $fixture) {
             $recoder->setContext($key);
-            $signer->verify($fixture['public'], $fixture['sig'], $fixture['message']);
+            $signer->verify($fixture['public'], $fixture['signature'], $fixture['message']);
         }
 
         return MathCollector::createFromRecordedMath($curveName, $recoder, $fixtures);
