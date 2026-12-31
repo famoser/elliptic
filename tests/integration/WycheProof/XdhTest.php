@@ -6,6 +6,7 @@ namespace Famoser\Elliptic\Tests\Integration\WycheProof;
 
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Math\Calculator\MGXCalculator;
+use Famoser\Elliptic\Math\ClampedMath;
 use Famoser\Elliptic\Math\MG_ED_Math;
 use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\MGUnsafeMath;
@@ -53,8 +54,8 @@ class XdhTest extends TestCase
         $curve = BernsteinCurveFactory::curve25519();
         $map = BernsteinCurveFactory::curve25519ToEdwards25519();
         $targetCurve = BernsteinCurveFactory::edwards25519();
-        $math = new MG_TwED_ANeg1_Math($curve, $map, $targetCurve);
-        $unsafeMath = new MGUnsafeMath($curve);
+        $math = new ClampedMath(new MG_TwED_ANeg1_Math($curve, $map, $targetCurve));
+        $unsafeMath = new ClampedMath(new MGUnsafeMath($curve));
         $rfcMath = new MGXCalculator($curve);
 
         $encoder = new RFC7784Decoder();
@@ -70,10 +71,9 @@ class XdhTest extends TestCase
 
         $rfc = $rfcMath->mul($publicPoint->x, $decodedPrivate);
 
-        $decodedPrivate = gmp_div($decodedPrivate, $curve->getH()); // cofactor clearing
-        $sharedSecretBaseline = $unsafeMath->mul($unsafeMath->mulH($publicPoint), $decodedPrivate);
+        $sharedSecretBaseline = $unsafeMath->mul($publicPoint, $decodedPrivate);
         try {
-            $sharedSecret = $math->mul($math->mulH($publicPoint), $decodedPrivate);
+            $sharedSecret = $math->mul($publicPoint, $decodedPrivate);
         } catch (\TypeError) {
             $this->assertNotEquals($result, WycheProofConstants::RESULT_VALID);
             return;
@@ -125,8 +125,8 @@ class XdhTest extends TestCase
         $curve = BernsteinCurveFactory::curve448();
         $map = BernsteinCurveFactory::curve448ToEdwardsNegated();
         $targetCurve = BernsteinCurveFactory::curve448EdwardsNegated();
-        $unsafeMath = new MGUnsafeMath($curve);
-        $math = new MG_ED_Math($curve, $map, $targetCurve);
+        $unsafeMath = new ClampedMath(new MGUnsafeMath($curve));
+        $math = new ClampedMath(new MG_ED_Math($curve, $map, $targetCurve));
         $rfcMath = new MGXCalculator($curve);
 
         $encoder = new RFC7784Decoder();
@@ -141,11 +141,9 @@ class XdhTest extends TestCase
         }
 
         $rfc = $rfcMath->mul($publicPoint->x, $decodedPrivate);
-
-        $decodedPrivate = gmp_div($decodedPrivate, $curve->getH()); // cofactor clearing
-        $sharedSecretBaseline = $unsafeMath->mul($unsafeMath->mulH($publicPoint), $decodedPrivate);
+        $sharedSecretBaseline = $unsafeMath->mul($publicPoint, $decodedPrivate);
         try {
-            $sharedSecret = $math->mul($math->mulH($publicPoint), $decodedPrivate);
+            $sharedSecret = $math->mul($publicPoint, $decodedPrivate);
         } catch (\TypeError) {
             $this->assertNotEquals($result, WycheProofConstants::RESULT_VALID);
             return;
