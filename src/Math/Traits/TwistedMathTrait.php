@@ -6,7 +6,7 @@ use Famoser\Elliptic\Primitives\Point;
 
 trait TwistedMathTrait
 {
-    use InfinityPointMathTrait;
+    use IdentityMathTrait;
 
     public function add(Point $a, Point $b): Point
     {

@@ -4,9 +4,9 @@ namespace Famoser\Elliptic\Math\Traits;
 
 use Famoser\Elliptic\Primitives\Point;
 
-trait BirationalMathTrait
+trait BirationalMapMathTrait
 {
-    use InfinityPointMathTrait;
+    use IdentityMathTrait;
 
     public function add(Point $a, Point $b): Point
     {

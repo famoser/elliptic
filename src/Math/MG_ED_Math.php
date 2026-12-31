@@ -2,7 +2,7 @@
 
 namespace Famoser\Elliptic\Math;
 
-use Famoser\Elliptic\Math\Traits\BirationalMathTrait;
+use Famoser\Elliptic\Math\Traits\BirationalMapMathTrait;
 use Famoser\Elliptic\Primitives\BirationalMap;
 use Famoser\Elliptic\Primitives\Curve;
 
@@ -13,7 +13,7 @@ use Famoser\Elliptic\Primitives\Curve;
  */
 class MG_ED_Math extends AbstractMath
 {
-    use BirationalMathTrait;
+    use BirationalMapMathTrait;
 
     private readonly EDMath $math;
 
