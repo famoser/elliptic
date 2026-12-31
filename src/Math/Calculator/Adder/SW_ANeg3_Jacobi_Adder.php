@@ -4,7 +4,7 @@
 
 namespace Famoser\Elliptic\Math\Calculator\Adder;
 
-use Famoser\Elliptic\Math\Primitives\JacobiPoint;
+use Famoser\Elliptic\Math\Primitives\ProjectiveCoordinates;
 use Famoser\Elliptic\Primitives\Point;
 
 /**
@@ -21,7 +21,7 @@ trait SW_ANeg3_Jacobi_Adder
      * Algorithm 4: Complete, projective point addition
      * Cost: 12M + 2mb + 29a (for M multiplication, mb multiplication by b, a additions)
      */
-    public function add(JacobiPoint $a, JacobiPoint $b): JacobiPoint
+    public function add(ProjectiveCoordinates $a, ProjectiveCoordinates $b): ProjectiveCoordinates
     {
         $X1 = $a->X;
         $Y1 = $a->Y;
@@ -76,14 +76,14 @@ trait SW_ANeg3_Jacobi_Adder
         $t1 = $this->field->mul($t3, $t0);
         $Z3 = $this->field->add($Z3, $t1);
 
-        return new JacobiPoint($X3, $Y3, $Z3);
+        return new ProjectiveCoordinates($X3, $Y3, $Z3);
     }
 
     /**
      * Algorithm 6: Exception-free point doubling
      * Cost: 8M + 3S + 2mb + 21a (for M multiplication, S subtraction, mb multiplication by b, a additions)
      */
-    public function double(JacobiPoint $a): JacobiPoint
+    public function double(ProjectiveCoordinates $a): ProjectiveCoordinates
     {
         $X = $a->X;
         $Y = $a->Y;
@@ -126,14 +126,14 @@ trait SW_ANeg3_Jacobi_Adder
         $Z3 = $this->field->add($Z3, $Z3);
         $Z3 = $this->field->add($Z3, $Z3);
 
-        return new JacobiPoint($X3, $Y3, $Z3);
+        return new ProjectiveCoordinates($X3, $Y3, $Z3);
     }
 
     /**
      * Algorithm 5: Complete, mixed point addition
      * Cost: 11M + 2mb + 23a (for M multiplication, mb multiplication by b, a additions)
      */
-    public function addAffine(JacobiPoint $a, Point $b): JacobiPoint
+    public function addAffine(ProjectiveCoordinates $a, Point $b): ProjectiveCoordinates
     {
         $X1 = $a->X;
         $Y1 = $a->Y;
@@ -180,6 +180,6 @@ trait SW_ANeg3_Jacobi_Adder
         $t1 = $this->field->mul($t3, $t0);
         $Z3 = $this->field->add($Z3, $t1);
 
-        return new JacobiPoint($X3, $Y3, $Z3);
+        return new ProjectiveCoordinates($X3, $Y3, $Z3);
     }
 }
