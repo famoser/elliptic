@@ -8,8 +8,7 @@ Until full release:
 
 Correctness:
 - In the JacobiCoordinator, how to handle a non-invertible Z properly? (and in the bilinear mappings)
-- In the Coordinators, how to detect/handle infinity?
-- When recovering a point, use jacobi symbol to check for square root (beforehand), or check x² = alpha (afterwards)?
+- bilinear reverse for curve25519: why does it not divide by 0?
 
 Next major milestones:
 - add weil pairing
