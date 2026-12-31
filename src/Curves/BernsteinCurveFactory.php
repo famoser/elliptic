@@ -85,7 +85,6 @@ class BernsteinCurveFactory
             if (gmp_cmp($divisor, 0) === 0) {
                 return $montgomeryMath->getInfinity();
             }
-            // note: if y != 1, then x != 0
 
             $u = $field->mul(
                 $field->add(gmp_init(1), $point->y),
