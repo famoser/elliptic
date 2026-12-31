@@ -22,7 +22,7 @@ class EcdsaShaCollectorFactory
         $signer = new ECDSASigner($recoder, 'sha' . $shaSize);
         foreach ($fixtures as $key => $fixture) {
             $recoder->setContext($key);
-            $signer->verify($fixture['publicKey'], $fixture['sig'], $fixture['message']);
+            $signer->verify($fixture['publicKey'], $fixture['signature'], $fixture['message']);
         }
 
         return MathCollector::createFromRecordedMath($curveName, $recoder, $fixtures);
