@@ -67,10 +67,10 @@ class BernsteinTest extends TestCase
 
         $res = $math->mulG(gmp_sub($curve->getN(), 1));
         $res = $math->add($res, $curve->getG());
-        $this->assertFalse($res->equals($math->getInfinity()));
+        $this->assertFalse($math->isInfinity($res));
 
         $res2 = $math->mul($res, gmp_init(2));
-        $this->assertTrue($res2->equals($math->getInfinity()));
+        $this->assertTrue($math->isInfinity($res2));
 
         $mapping = BernsteinCurveFactory::curve448ToEdwards();
         $curve448 = BernsteinCurveFactory::curve448();
