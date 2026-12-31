@@ -135,7 +135,8 @@ class SanityTest extends TestCase
     {
         $curve = $math->getCurve();
 
-        $actual = $math->mulG($curve->getN());
+        $actual = $math->mulG(gmp_sub($curve->getN(), 1));
+        $actual = $math->add($actual, $curve->getG());
 
         $this->assertTrue($math->isInfinity($actual));
     }
