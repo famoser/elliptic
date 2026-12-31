@@ -1,11 +1,13 @@
 <?php
 
-namespace Famoser\Elliptic\Serializer\Decoder;
+namespace Famoser\Elliptic\Serializer;
+
+use Famoser\Elliptic\Serializer\RFC7784\BinaryDecoder;
 
 /**
  * implements the decoding described in RFC 7784
  */
-class RFC7784Decoder
+class RFC7784Serializer
 {
     private readonly BinaryDecoder $decoder;
 

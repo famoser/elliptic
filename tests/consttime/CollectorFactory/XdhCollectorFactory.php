@@ -5,9 +5,9 @@ namespace Famoser\Elliptic\Tests\ConstTime\CollectorFactory;
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Math\Calculator\MGXCalculator;
 use Famoser\Elliptic\Math\MathInterface;
-use Famoser\Elliptic\Serializer\Decoder\RFC7784Decoder;
 use Famoser\Elliptic\Serializer\PointDecoder\MGPointDecoder;
 use Famoser\Elliptic\Serializer\PointDecoder\PointDecoderException;
+use Famoser\Elliptic\Serializer\RFC7784Serializer;
 use Famoser\Elliptic\Tests\ConstTime\Collector\MathCollector;
 use Famoser\Elliptic\Tests\ConstTime\Collector\MGXCalculatorCollector;
 use Famoser\Elliptic\Tests\Integration\WycheProof\Utils\FixturesRepository;
@@ -17,7 +17,7 @@ class XdhCollectorFactory
 {
     public static function createForCurve25519Calculator(MGXCalculator $calculator): MGXCalculatorCollector
     {
-        $decoder = new RFC7784Decoder();
+        $decoder = new RFC7784Serializer();
         $fixtures = array_map(
             function (array $fixture) use ($decoder) {
                 return [
@@ -34,7 +34,7 @@ class XdhCollectorFactory
 
     public static function createForCurve25519Math(MathInterface $math): MathCollector
     {
-        $decoder = new RFC7784Decoder();
+        $decoder = new RFC7784Serializer();
 
         $curve = BernsteinCurveFactory::curve25519();
         $pointDecoder = new MGPointDecoder($curve);
