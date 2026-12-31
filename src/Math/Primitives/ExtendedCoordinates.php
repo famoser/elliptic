@@ -10,6 +10,6 @@ class ExtendedCoordinates
 
     public function equals(ExtendedCoordinates $other): bool
     {
-        return gmp_cmp($this->X, $other->X) === 0 && gmp_cmp($this->Z, $other->Z) === 0;
+        return gmp_cmp($this->X, $other->X) === 0 && gmp_cmp($this->Y, $other->Y) === 0 && gmp_cmp($this->Z, $other->Z) === 0;
     }
 }
