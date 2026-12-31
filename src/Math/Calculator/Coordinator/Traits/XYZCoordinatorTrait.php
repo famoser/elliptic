@@ -16,8 +16,8 @@ trait XYZCoordinatorTrait
         // to get x, need to calculate X/Z; same for y
         $zInverse = $this->field->invert($Z);
 
-        // crafted inputs might be able to reach non-invertible Zs
-        // we return the point at infinity for these cases
+        // SW might be able to reach non-invertible $Z, return 0 in that case
+        // for edwards, $Z=0 is never produced by the addition formulas
         $zInverse = $zInverse === false ? gmp_init(0) : $zInverse;
 
         $x = $this->field->mul($X, $zInverse);
