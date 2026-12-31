@@ -39,8 +39,8 @@ class ConsistencyTest extends TestCase
      */
     public function testInfinity(AbstractCalculator $calculator): void
     {
-        if (method_exists($calculator, 'getInfinity') && method_exists($calculator, 'isInfinity')) {
-            $actual = $calculator->getInfinity();
+        if (method_exists($calculator, 'getIdentity') && method_exists($calculator, 'isIdentity')) {
+            $actual = $calculator->getIdentity();
             if (method_exists($calculator, 'nativeToAffine') && method_exists($calculator, 'affineToNative')) {
                 $infinity = $actual;
                 $native = $calculator->nativeToAffine($actual);
@@ -48,9 +48,9 @@ class ConsistencyTest extends TestCase
                 $this->assertTrue($infinity->equals($actual));
             }
 
-            $this->assertTrue($calculator->isInfinity($actual));
+            $this->assertTrue($calculator->isIdentity($actual));
         } else {
-            $this->markTestSkipped("No infinity handling.");
+            $this->markTestSkipped("No identity handling.");
         }
     }
 }

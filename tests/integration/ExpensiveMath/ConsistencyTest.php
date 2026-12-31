@@ -61,20 +61,20 @@ class ConsistencyTest extends SanityTest
     {
         $curve = $math->getCurve();
 
-        $actual = $math->add($curve->getG(), $math->getInfinity());
+        $actual = $math->add($curve->getG(), $math->getIdentity());
         $this->assertObjectEquals($curve->getG(), $actual);
 
-        $actual = $math->add($math->getInfinity(), $curve->getG());
+        $actual = $math->add($math->getIdentity(), $curve->getG());
         $this->assertObjectEquals($curve->getG(), $actual);
 
-        $actual = $math->add($math->getInfinity(), $math->getInfinity());
-        $this->assertTrue($math->isInfinity($actual));
+        $actual = $math->add($math->getIdentity(), $math->getIdentity());
+        $this->assertTrue($math->isIdentity($actual));
 
-        $actual = $math->double($math->getInfinity());
-        $this->assertTrue($math->isInfinity($actual));
+        $actual = $math->double($math->getIdentity());
+        $this->assertTrue($math->isIdentity($actual));
 
-        $actual = $math->mul($math->getInfinity(), gmp_init(5));
-        $this->assertTrue($math->isInfinity($actual));
+        $actual = $math->mul($math->getIdentity(), gmp_init(5));
+        $this->assertTrue($math->isIdentity($actual));
     }
 
     /**
@@ -112,7 +112,7 @@ class ConsistencyTest extends SanityTest
 
         // G * N = 0
         $actual = $math->mul($curve->getG(), $curve->getN());
-        $this->assertTrue($math->isInfinity($actual));
+        $this->assertTrue($math->isIdentity($actual));
 
         // G * N + H = G*H
         $orderPlusH = gmp_add($curve->getN(), $curve->getH());
@@ -123,6 +123,6 @@ class ConsistencyTest extends SanityTest
         // G * N - H + G*H = 0
         $orderMinusH = gmp_sub($curve->getN(), $curve->getH());
         $actual = $math->add($math->mul($curve->getG(), $orderMinusH), $Gh);
-        $this->assertTrue($math->isInfinity($actual));
+        $this->assertTrue($math->isIdentity($actual));
     }
 }

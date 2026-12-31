@@ -34,7 +34,7 @@ trait DoubleAndAddAlwaysMultiplicator
          * - the double will double infinity, which is still infinity
          */
         /** @var T[] $r */
-        $r = [$this->getInfinity(), clone $point];
+        $r = [$this->getIdentity(), clone $point];
         for ($i = 0; $i < $this->nField->getElementBitLength(); $i++) {
             $j = (int) $normalizedFactorBits[$i];
 

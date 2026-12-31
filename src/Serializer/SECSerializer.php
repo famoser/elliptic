@@ -28,7 +28,7 @@ class SECSerializer
     public function deserialize(string $hex): Point
     {
         if ($hex === '00') {
-            return $this->math->getInfinity();
+            return $this->math->getIdentity();
         }
 
         $compressedFormatOctetLength = 1 + $this->pointOctetLength;
@@ -71,7 +71,7 @@ class SECSerializer
      */
     public function serialize(Point $point): string
     {
-        if ($this->math->isInfinity($point)) {
+        if ($this->math->isIdentity($point)) {
             return '00';
         }
 

@@ -186,8 +186,8 @@ class ComparisonTest extends TestCase
         foreach ($factors as $i => $factor) {
             $expected = $baseline->mul($curve->getG(), $factor);
             $actual = $math->mul($curve->getG(), $factor);
-            if ($baseline->isInfinity($expected)) {
-                $this->assertTrue($math->isInfinity($actual));
+            if ($baseline->isIdentity($expected)) {
+                $this->assertTrue($math->isIdentity($actual));
             } else {
                 $this->assertObjectEquals($expected, $actual, 'equals', "Failed for factor " . $i . " (" . gmp_strval($factor, 16) . ")");
             }

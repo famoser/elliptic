@@ -6,16 +6,16 @@ use Famoser\Elliptic\Primitives\Point;
 
 trait NativeMathTrait
 {
-    public function isInfinity(Point $point): bool
+    public function isIdentity(Point $point): bool
     {
         $native = $this->calculator->affineToNative($point);
 
-        return $this->calculator->isInfinity($native);
+        return $this->calculator->isIdentity($native);
     }
 
-    public function getInfinity(): Point
+    public function getIdentity(): Point
     {
-        $native = $this->calculator->getInfinity();
+        $native = $this->calculator->getIdentity();
 
         return $this->calculator->nativeToAffine($native);
     }

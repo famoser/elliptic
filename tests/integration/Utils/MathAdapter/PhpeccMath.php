@@ -27,12 +27,12 @@ class PhpeccMath extends AbstractMath implements MathInterface
         $this->order = $property->getValue($this->curveOps);
     }
 
-    public function isInfinity(Point $point): bool
+    public function isIdentity(Point $point): bool
     {
         return gmp_cmp($point->x, 0) === 0;
     }
 
-    public function getInfinity(): Point
+    public function getIdentity(): Point
     {
         return new Point(gmp_init(0), gmp_init(0));
     }

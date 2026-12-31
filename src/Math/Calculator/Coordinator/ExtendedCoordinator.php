@@ -19,7 +19,7 @@ trait ExtendedCoordinator
     {
         // for Z = 1, it holds that X = x, Y = y, T = x*y
         if (gmp_cmp($point->x, 0) === 0 && gmp_cmp($point->y, 1) === 0) {
-            return $this->getInfinity();
+            return $this->getIdentity();
         }
 
         return new ExtendedCoordinates($point->x, $point->y, gmp_init(1), gmp_mul($point->x, $point->y));
@@ -30,12 +30,12 @@ trait ExtendedCoordinator
         return $this->recoverAffinePoint($nativePoint->X, $nativePoint->Y, $nativePoint->Z);
     }
 
-    public function getInfinity(): ExtendedCoordinates
+    public function getIdentity(): ExtendedCoordinates
     {
         return new ExtendedCoordinates(gmp_init(0), gmp_init(1), gmp_init(1), gmp_init(0));
     }
 
-    public function isInfinity(ExtendedCoordinates $point): bool
+    public function isIdentity(ExtendedCoordinates $point): bool
     {
         return gmp_cmp($point->Y, $point->Z) === 0 && gmp_cmp($point->Y, 0) !== 0;
     }

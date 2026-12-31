@@ -84,7 +84,7 @@ class XdhTest extends TestCase
 
         $this->assertEquals(0, gmp_cmp($rfc, $sharedSecretBaseline->x));
         if (gmp_cmp($rfc, 0) === 0) {
-            $this->assertTrue($math->isInfinity($sharedSecret));
+            $this->assertTrue($math->isIdentity($sharedSecret));
         } else {
             $this->assertTrue($sharedSecretBaseline->equals($sharedSecret));
         }
@@ -153,7 +153,7 @@ class XdhTest extends TestCase
 
         $this->assertEquals(0, gmp_cmp($rfc, $sharedSecretBaseline->x));
         if (gmp_cmp($rfc, 0) === 0) {
-            $this->assertTrue($math->isInfinity($sharedSecret));
+            $this->assertTrue($math->isIdentity($sharedSecret));
         } else {
             $this->assertTrue($sharedSecretBaseline->equals($sharedSecret));
         }
