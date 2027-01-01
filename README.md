@@ -83,7 +83,7 @@ Note that `MGXCalculator` is not a full math implementation, and provides only `
 
 ### Hardened vs Unsafe Math
 
-Recommended is to use the hardened implementations (`$repository->createHardenedMath($curve)`). These follow specifications and RFCs that notably aim to reduce the effectiveness of side-channels. Side-channels may allow an adversary to recover the input to the algorithms, e.g. private key material, by observing the environment, e.g. time and power usage of the CPU. All curves, except the `secp*k1` and the `brainpool*r1` variants, have hardened implementations available.
+Recommended is to use the hardened implementations (`$repository->createHardenedMath($curve)`). These follow specifications and RFCs that notably aim to reduce the effectiveness of side-channels. Side-channels may allow an adversary to recover the input to the algorithms, e.g. private key material, by observing the environment, e.g. time and power usage of the CPU.
 
 The hardened implementations are not fully constant-time, and other side-channels are not quantitively assessed. In general, implementations finish faster with adversarial input (points and factors close to 0) vs random input. This is due to GMP, the underlying library used for large number math, and cannot be fixed. However, while unsafe math shows up to `50%` variance in execution time, hardened math shows below `3%` with a resolution of `0.3ms` (differences the adversary needs to be able to detect). Even lower resolution has `MGXCalculator`, where the adversary would need to measure differences of `0.03ms`.
 
