@@ -47,15 +47,15 @@ There are two types of math:
 
 All curves, except the `secp*k1` and the `brainpool*r1` variants, have hardened implementations available. Unless you have a good reason, you should use these hardened implementations.
 
-| Hardened Math                | Supported Curves                                       | Correctness         | Hardened                    | Runtime |
-|------------------------------|--------------------------------------------------------|---------------------|-----------------------------|---------|
-| `SW_ANeg3_Math`              | `secp*r1`, `brainpool*t1`                              | :white_check_mark:  | :warning::warning:          | 4       |
-| `SW_QT_ANeg3_Math`           | `brainpool*r1`                                         | :white_check_mark:  | :warning::warning:          | 4       |
-| `MGXCalculator` (`mul` only) | `curve25519`, `curve448`                               | :white_check_mark:  | :warning::warning::warning: | 1       |
-| `MG_TwED_ANeg1_Math`         | `curve25519`                                           | :white_check_mark:  | :warning:                   | 2.5     |
-| `TwED_ANeg1_Math`            | `edwards25519`                                         | :white_check_mark:  | :grey_question:             | 2.5     |
-| `EDMath`                     | `edwards448`                                           | :white_check_mark:  | :grey_question:             | 2       |
-| `MG_ED_Math`                 | `curve448`                                             | :white_check_mark:                 | :grey_question:             | 2       |
+| Hardened Math                | Supported Curves                                       | Hardened                    | Runtime |
+|------------------------------|--------------------------------------------------------|-----------------------------|---------|
+| `SW_ANeg3_Math`              | `secp*r1`, `brainpool*t1`                              | :warning::warning:          | 4       |
+| `SW_QT_ANeg3_Math`           | `brainpool*r1`                                         | :warning::warning:          | 4       |
+| `MGXCalculator` (`mul` only) | `curve25519`, `curve448`                               | :warning::warning::warning: | 1       |
+| `MG_TwED_ANeg1_Math`         | `curve25519`                                           | :warning:                   | 2.5     |
+| `TwED_ANeg1_Math`            | `edwards25519`                                         | :grey_question:             | 2.5     |
+| `EDMath`                     | `edwards448`                                           | :grey_question:             | 2       |
+| `MG_ED_Math`                 | `curve448`                                             | :grey_question:             | 2       |
 
 Hardened:
 - No implementation can be shown constant-time, and other side-channels are not quantitively assessed.
