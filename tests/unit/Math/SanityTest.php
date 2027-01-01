@@ -11,6 +11,7 @@ use Famoser\Elliptic\Math\MathInterface;
 use Famoser\Elliptic\Math\MG_ED_Math;
 use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\MGUnsafeMath;
+use Famoser\Elliptic\Math\SW_A0_Math;
 use Famoser\Elliptic\Math\SW_ANeg3_Math;
 use Famoser\Elliptic\Math\SW_QT_ANeg3_Math;
 use Famoser\Elliptic\Math\SWUnsafeMath;
@@ -29,6 +30,12 @@ class SanityTest extends TestCase
             'secp256r1' => SEC2CurveFactory::secp256r1(),
             'secp384r1' => SEC2CurveFactory::secp384r1(),
             'secp521r1' => SEC2CurveFactory::secp521r1(),
+        ];
+
+        $secpKoblizCurves = [
+            'secp192r1' => SEC2CurveFactory::secp192k1(),
+            'secp224r1' => SEC2CurveFactory::secp224k1(),
+            'secp256r1' => SEC2CurveFactory::secp256k1(),
         ];
 
         $brainpoolCurves = [
@@ -71,6 +78,10 @@ class SanityTest extends TestCase
         $testsets = [];
         foreach (array_merge($secpCurves, $brainpoolCurves) as $name => $curve) {
             $testsets[$name . "_" . SW_ANeg3_Math::class] = [$name, new SW_ANeg3_Math($curve)];
+            $testsets[$name . "_" . SWUnsafeMath::class] = [$name, new SWUnsafeMath($curve)];
+        }
+        foreach ($secpKoblizCurves as $name => $curve) {
+            $testsets[$name . "_" . SW_A0_Math::class] = [$name, new SW_A0_Math($curve)];
             $testsets[$name . "_" . SWUnsafeMath::class] = [$name, new SWUnsafeMath($curve)];
         }
         foreach ($brainpoolTwistedCurves as $name => $curveAndTwist) {
