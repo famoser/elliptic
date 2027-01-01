@@ -9,6 +9,7 @@ use Famoser\Elliptic\Math\EDUnsafeMath;
 use Famoser\Elliptic\Math\MG_ED_Math;
 use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\MGUnsafeMath;
+use Famoser\Elliptic\Math\SW_A0_Math;
 use Famoser\Elliptic\Math\SW_ANeg3_Math;
 use Famoser\Elliptic\Math\SW_QT_ANeg3_Math;
 use Famoser\Elliptic\Math\SWUnsafeMath;
@@ -95,6 +96,16 @@ class InitializationTest extends TestCase
         $twist = BrainpoolCurveFactory::p224r1TwistToP224t1();
 
         new SW_QT_ANeg3_Math($curve, $twist);
+    }
+
+    /**
+     * @dataProvider invalid_SW_A0_Curves
+     */
+    public function test_SW_A0_Math(Curve $curve): void
+    {
+        $this->expectException(\AssertionError::class);
+
+        new SW_A0_Math($curve);
     }
 
     /**
