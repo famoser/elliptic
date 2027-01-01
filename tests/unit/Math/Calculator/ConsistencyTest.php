@@ -8,6 +8,7 @@ use Famoser\Elliptic\Math\Calculator\AbstractCalculator;
 use Famoser\Elliptic\Math\Calculator\EDCalculator;
 use Famoser\Elliptic\Math\Calculator\EDUnsafeCalculator;
 use Famoser\Elliptic\Math\Calculator\MGUnsafeCalculator;
+use Famoser\Elliptic\Math\Calculator\SW_A0_Calculator;
 use Famoser\Elliptic\Math\Calculator\SW_ANeg3_Calculator;
 use Famoser\Elliptic\Math\Calculator\SWUnsafeCalculator;
 use Famoser\Elliptic\Math\Calculator\TwED_ANeg1_Calculator;
@@ -25,6 +26,7 @@ class ConsistencyTest extends TestCase
         $testsets[MGUnsafeCalculator::class] = [new MGUnsafeCalculator(BernsteinCurveFactory::curve25519())];
         // $testsets[MGXCalculator::class] = [new MGXCalculator(BernsteinCurveFactory::curve25519())]; no infinity
         $testsets[SW_ANeg3_Calculator::class] = [new SW_ANeg3_Calculator(SEC2CurveFactory::secp192r1())];
+        $testsets[SW_A0_Calculator::class] = [new SW_A0_Calculator(SEC2CurveFactory::secp192k1())];
         $testsets[SWUnsafeMath::class] = [new SWUnsafeCalculator(SEC2CurveFactory::secp192r1())];
         $testsets[TwED_ANeg1_Calculator::class] = [new TwED_ANeg1_Calculator(BernsteinCurveFactory::edwards25519())];
         $testsets[TwEDUnsafeCalculator::class] = [new TwEDUnsafeCalculator(BernsteinCurveFactory::edwards25519())];

@@ -5,6 +5,7 @@ namespace Famoser\Elliptic\Tests\Unit\Math\Calculator;
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Curves\SEC2CurveFactory;
 use Famoser\Elliptic\Math\Calculator\EDCalculator;
+use Famoser\Elliptic\Math\Calculator\SW_A0_Calculator;
 use Famoser\Elliptic\Math\Calculator\SW_ANeg3_Calculator;
 use Famoser\Elliptic\Math\Calculator\SWUnsafeCalculator;
 use Famoser\Elliptic\Math\Calculator\TwED_ANeg1_Calculator;
@@ -22,7 +23,8 @@ class SwapTest extends TestCase
     {
         $testsets = [];
         $testsets[EDCalculator::class] = [EDCalculator::class, BernsteinCurveFactory::edwards448()]; // Projective coordinates
-        $testsets[SW_ANeg3_Calculator::class] = [SW_ANeg3_Calculator::class, SEC2CurveFactory::secp192r1()]; // Jacobi coordinates
+        $testsets[SW_ANeg3_Calculator::class] = [SW_ANeg3_Calculator::class, SEC2CurveFactory::secp192r1()]; // Projective coordinates, identity with Z = 0
+        $testsets[SW_A0_Calculator::class] = [SW_A0_Calculator::class, SEC2CurveFactory::secp192k1()]; // Projective coordinates
         $testsets[SWUnsafeMath::class] = [SWUnsafeCalculator::class, SEC2CurveFactory::secp192r1()]; // Point coordinates
         $testsets[TwED_ANeg1_Calculator::class] = [TwED_ANeg1_Calculator::class, BernsteinCurveFactory::edwards25519()]; // Extended coordinates
         $testsets[TwEDUnsafeCalculator::class] = [TwEDUnsafeCalculator::class, BernsteinCurveFactory::edwards25519()]; // Point 01 coordinates

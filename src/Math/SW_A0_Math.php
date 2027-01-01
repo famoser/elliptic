@@ -3,12 +3,11 @@
 namespace Famoser\Elliptic\Math;
 
 use Famoser\Elliptic\Math\Calculator\SW_A0_Calculator;
-use Famoser\Elliptic\Math\Calculator\SW_ANeg3_Calculator;
 use Famoser\Elliptic\Math\Traits\NativeCalculatorTrait;
 use Famoser\Elliptic\Primitives\Curve;
 
 /**
- * Assumes Short Weierstrass curve with a=-3
+ * Assumes Short Weierstrass curve with a=0
  *
  * Some hardening against side-channels has been done.
  */
