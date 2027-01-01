@@ -74,6 +74,13 @@ class PhpeccMath extends AbstractMath implements MathInterface
         return $this->convertFromPointInterface($resultNative);
     }
 
+    public function mulG(\GMP $factor): Point
+    {
+        $resultNative = $this->curveOps->scalarMultBase($factor);
+
+        return $this->convertFromPointInterface($resultNative);
+    }
+
     private function convertToPointInterface(Point $point): PointInterface
     {
         return new \Mdanter\Ecc\Primitives\Point($this->math, $this->curveFp, $point->x, $point->y, $this->order);
