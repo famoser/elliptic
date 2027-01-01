@@ -32,7 +32,7 @@ echo $serializer->serialize($GA);
 Main functionality:
 - Curves: Use `SEC2`, `brainpool` and the bernstein curves (`curve25519` and `curve448`).
 - Math: Operate on the curves using `add`, `double` and `mul`.
-- Serializer: Serialize from and to hex with the `SECSerializer` or `RFC7784Serializer` (for bernstein curves).
+- Serializer: Serialize from and to hex with the `SECSerializer`.
 
 
  ## Performance
@@ -52,9 +52,9 @@ Measured on a 1900 Mhz i7-1370P (13th gen, 2023).
 
 ## Advanced
 
-### RFC7784 Multiplication
+### RFC7748 Multiplication
 
-The multiplication procedure as specified in RFC 7784, useful for a Diffie-Hellman key exchange, is implemented in `MGXCalculator`.
+The multiplication procedure as specified in RFC 7748, useful for a Diffie-Hellman key exchange, is implemented in `MGXCalculator`.
 
 ```php
 // see RFC 7748 6.2 testvector
