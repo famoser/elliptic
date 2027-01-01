@@ -33,9 +33,9 @@ class SanityTest extends TestCase
         ];
 
         $secpKoblizCurves = [
-            'secp192r1' => SEC2CurveFactory::secp192k1(),
-            'secp224r1' => SEC2CurveFactory::secp224k1(),
-            'secp256r1' => SEC2CurveFactory::secp256k1(),
+            'secp192k1' => SEC2CurveFactory::secp192k1(),
+            'secp224k1' => SEC2CurveFactory::secp224k1(),
+            'secp256k1' => SEC2CurveFactory::secp256k1(),
         ];
 
         $brainpoolCurves = [

@@ -24,6 +24,8 @@ class SW_A0_Calculator extends AbstractCalculator
     /** @use MultiplicationCalculator<ProjectiveCoordinates> */
     use MultiplicationCalculator;
 
+    private readonly \GMP $b3;
+
     public function __construct(Curve $curve)
     {
         parent::__construct($curve);
@@ -34,5 +36,7 @@ class SW_A0_Calculator extends AbstractCalculator
         if (!$check) {
             throw new \AssertionError('Cannot use this calculator with the chosen curve.');
         }
+
+        $this->b3 = $this->field->mul($curve->getB(), gmp_init(3));
     }
 }

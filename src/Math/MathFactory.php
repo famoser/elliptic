@@ -33,6 +33,8 @@ class MathFactory
             'brainpoolP160t1', 'brainpoolP192t1', 'brainpoolP224t1', 'brainpoolP256t1',
             'brainpoolP320t1', 'brainpoolP384t1', 'brainpoolP512t1' => new SW_ANeg3_Math($curve),
 
+            'secp192k1', 'secp224k1', 'secp256k1' => new SW_A0_Math($curve),
+
             'brainpoolP160r1' => new SW_QT_ANeg3_Math($curve, BrainpoolCurveFactory::p160r1TwistToP160t1()),
             'brainpoolP192r1' => new SW_QT_ANeg3_Math($curve, BrainpoolCurveFactory::p192r1TwistToP192t1()),
             'brainpoolP224r1' => new SW_QT_ANeg3_Math($curve, BrainpoolCurveFactory::p224r1TwistToP224t1()),

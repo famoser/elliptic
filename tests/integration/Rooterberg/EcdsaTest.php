@@ -6,6 +6,7 @@ namespace Famoser\Elliptic\Tests\Integration\Rooterberg;
 
 use Famoser\Elliptic\Curves\BrainpoolCurveFactory;
 use Famoser\Elliptic\Math\MathInterface;
+use Famoser\Elliptic\Math\SW_A0_Math;
 use Famoser\Elliptic\Math\SW_ANeg3_Math;
 use Famoser\Elliptic\Math\SW_QT_ANeg3_Math;
 use Famoser\Elliptic\Math\SWUnsafeMath;
@@ -26,7 +27,7 @@ class EcdsaTest extends TestCase
      */
     public function testSecp224k1(Curve $curve, Point $publicKey, string $message, string $signature, string $comment, bool $valid, array $flags): void
     {
-        $math = new SWUnsafeMath($curve);
+        $math = new SW_A0_Math($curve);
         $this->testCurve($math, 224, $publicKey, $message, $signature, $comment, $valid, $flags);
     }
 

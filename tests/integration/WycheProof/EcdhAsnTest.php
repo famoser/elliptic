@@ -7,6 +7,7 @@ namespace Famoser\Elliptic\Tests\Integration\WycheProof;
 use Famoser\Elliptic\Curves\BrainpoolCurveFactory;
 use Famoser\Elliptic\Curves\SEC2CurveFactory;
 use Famoser\Elliptic\Math\MathInterface;
+use Famoser\Elliptic\Math\SW_A0_Math;
 use Famoser\Elliptic\Math\SW_QT_ANeg3_Math;
 use Famoser\Elliptic\Math\SWUnsafeMath;
 use Famoser\Elliptic\Tests\Integration\Utils\AsnEncoder;
@@ -40,7 +41,7 @@ class EcdhAsnTest extends TestCase
         }
 
         $curve = SEC2CurveFactory::secp256k1();
-        $math = new SWUnsafeMath($curve);
+        $math = new SW_A0_Math($curve);
         $this->testCurve($math, $comment, $public, $private, $shared, $result, $flags);
     }
 
