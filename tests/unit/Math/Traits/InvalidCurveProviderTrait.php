@@ -37,7 +37,7 @@ trait InvalidCurveProviderTrait
         $builder = new CurveBuilder($curve);
 
         return [
-            // wrong because not montgomery
+            // wrong because not weierstrass
             ...array_map(static fn(CurveBuilder $builder) => [$builder->build()], iterator_to_array($builder->allButType(CurveType::ShortWeierstrass)))
         ];
     }
@@ -51,7 +51,23 @@ trait InvalidCurveProviderTrait
         return [
             // wrong because a != -3
             [$builder->withA($aPlusOne)->build()],
-            // wrong because not montgomery
+            // wrong because not weierstrass
+            ...array_map(static fn(CurveBuilder $builder) => [$builder->build()], iterator_to_array($builder->allButType(CurveType::ShortWeierstrass))),
+            // wrong because both untrue
+            ...array_map(static fn(CurveBuilder $builder) => [$builder->withA($aPlusOne)->build()], iterator_to_array($builder->allButType(CurveType::ShortWeierstrass)))
+        ];
+    }
+
+    public static function invalid_SW_A0_Curves(): array
+    {
+        $curve = SEC2CurveFactory::secp192k1();
+        $builder = new CurveBuilder($curve);
+        $aPlusOne = gmp_add($curve->getA(), 1);
+
+        return [
+            // wrong because a != 0
+            [$builder->withA($aPlusOne)->build()],
+            // wrong because not short weierstrass
             ...array_map(static fn(CurveBuilder $builder) => [$builder->build()], iterator_to_array($builder->allButType(CurveType::ShortWeierstrass))),
             // wrong because both untrue
             ...array_map(static fn(CurveBuilder $builder) => [$builder->withA($aPlusOne)->build()], iterator_to_array($builder->allButType(CurveType::ShortWeierstrass)))
