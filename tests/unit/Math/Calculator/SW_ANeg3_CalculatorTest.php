@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class SW_ANeg3_CalculatorTest extends TestCase
 {
-    public function testAffineAddSanity(): void
+    public function testAddAffineSanity(): void
     {
         $curve = SEC2CurveFactory::secp192r1();
         $calculator = new SW_ANeg3_Calculator($curve);

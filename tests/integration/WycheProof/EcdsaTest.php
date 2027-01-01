@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Famoser\Elliptic\Tests\Integration\WycheProof;
 
 use Famoser\Elliptic\Math\MathInterface;
+use Famoser\Elliptic\Math\SW_A0_Math;
 use Famoser\Elliptic\Math\SW_ANeg3_Math;
 use Famoser\Elliptic\Math\SWUnsafeMath;
 use Famoser\Elliptic\Primitives\Curve;
@@ -39,6 +40,15 @@ class EcdsaTest extends TestCase
      * @dataProvider provideSecp192k1
      */
     public function testSecp192k1(Curve $curve, Point $publicKey, string $message, string $signature, string $comment, string $result, array $flags): void
+    {
+        $math = new SW_A0_Math($curve);
+        $this->testCurve($math, $publicKey, $message, $signature, $comment, $result, $flags);
+    }
+
+    /**
+     * @dataProvider provideSecp192k1
+     */
+    public function testSecp192k1UnsafeMath(Curve $curve, Point $publicKey, string $message, string $signature, string $comment, string $result, array $flags): void
     {
         $math = new SWUnsafeMath($curve);
         $this->testCurve($math, $publicKey, $message, $signature, $comment, $result, $flags);
