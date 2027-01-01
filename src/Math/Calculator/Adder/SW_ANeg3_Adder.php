@@ -15,7 +15,7 @@ use Famoser\Elliptic\Primitives\Point;
  * Chosen as it is the best strongly unified variant from: https://www.hyperelliptic.org/EFD/g1p/auto-shortw-projective-3.html
  * Strongly unified is important as it supports points regardless of whether they are at 0, are the same or different.
  */
-trait SW_ANeg3_Jacobi_Adder
+trait SW_ANeg3_Adder
 {
     /**
      * Algorithm 4: Complete, projective point addition
