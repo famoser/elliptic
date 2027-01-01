@@ -7,9 +7,9 @@ namespace Famoser\Elliptic\Math\Calculator\Coordinator\Traits;
 use Famoser\Elliptic\Primitives\Point;
 
 /**
- * Recover affine point (x,y) given native coordinates (x=X/Z,y=Y/Z).
+ * Recover affine point (x,y) given projective coordinates (x=X/Z,y=Y/Z).
  */
-trait XYZCoordinatorTrait
+trait ProjectiveRecoverAffineTrait
 {
     public function recoverAffinePoint(\GMP $X, \GMP $Y, \GMP $Z): Point
     {

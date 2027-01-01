@@ -2,7 +2,7 @@
 
 namespace Famoser\Elliptic\Math\Calculator\Coordinator;
 
-use Famoser\Elliptic\Math\Calculator\Coordinator\Traits\XYZCoordinatorTrait;
+use Famoser\Elliptic\Math\Calculator\Coordinator\Traits\ProjectiveRecoverAffineTrait;
 use Famoser\Elliptic\Math\Primitives\ProjectiveCoordinates;
 use Famoser\Elliptic\Primitives\Point;
 
@@ -11,7 +11,7 @@ use Famoser\Elliptic\Primitives\Point;
  */
 trait ProjectiveCoordinator
 {
-    use XYZCoordinatorTrait;
+    use ProjectiveRecoverAffineTrait;
 
     public function affineToNative(Point $point): ProjectiveCoordinates
     {
