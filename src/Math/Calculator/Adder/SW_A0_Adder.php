@@ -17,7 +17,7 @@ use Famoser\Elliptic\Primitives\Point;
  *
  * Requires $this->b3 to be set to 3*b mod p.
  */
-trait SW_A0_Jacobi_Adder
+trait SW_A0_Adder
 {
     /**
      * Algorithm 7: Complete, projective point addition
