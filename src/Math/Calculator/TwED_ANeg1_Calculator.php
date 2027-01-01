@@ -2,7 +2,7 @@
 
 namespace Famoser\Elliptic\Math\Calculator;
 
-use Famoser\Elliptic\Math\Calculator\Adder\TwED_ANeg1_Extended_Adder;
+use Famoser\Elliptic\Math\Calculator\Adder\TwED_ANeg1_Adder;
 use Famoser\Elliptic\Math\Calculator\Coordinator\ExtendedCoordinator;
 use Famoser\Elliptic\Math\Calculator\Multiplicator\MultiplicationCalculator;
 use Famoser\Elliptic\Math\Calculator\Swapper\ExtendedSwapper;
@@ -18,7 +18,7 @@ use Famoser\Elliptic\Primitives\CurveType;
 class TwED_ANeg1_Calculator extends AbstractCalculator
 {
     use ExtendedCoordinator;
-    use TwED_ANeg1_Extended_Adder;
+    use TwED_ANeg1_Adder;
     use ExtendedSwapper;
 
     /** @use MultiplicationCalculator<ExtendedCoordinates> */
