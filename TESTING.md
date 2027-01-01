@@ -176,66 +176,67 @@ There is a slight positive effect towards hardening (see section before), but `p
 
 ### Short Weierstrass with A=-3
 
-|                   | `SWUnsafeMath` | `SW_ANeg3_Math` |
-|-------------------|----------------|-----------------|
-| `brainpoolP160t1` | 0.060          | 0.155           |
-| `brainpoolP192t1` | 0.074          | 0.187           |
-| `brainpoolP224t1` | 0.089          | 0.222           |
-| `brainpoolP256t1` | 0.103          | 0.251           |
-| `brainpoolP320t1` | 0.137          | 0.320           |
-| `brainpoolP384t1` | 0.172          | 0.389           |
-| `brainpoolP512t1` | 0.250          | 0.541           |
-| `secp192r1`       | 0.074          | 0.190           |
-| `secp224r1`       | 0.087          | 0.224           |
-| `secp256r1`       | 0.104          | 0.252           |
-| `secp384r1`       | 0.172          | 0.390           |
-| `secp521r1`       | 0.261          | 0.563           |
+|   |`SWUnsafeMath` |`SW_ANeg3_Math` |
+|---|---|---|
+|`brainpoolP160t1`|3ms|7ms|
+|`brainpoolP192t1`|4ms|9ms|
+|`brainpoolP224t1`|4ms|10ms|
+|`brainpoolP256t1`|5ms|12ms|
+|`brainpoolP320t1`|7ms|15ms|
+|`brainpoolP384t1`|8ms|18ms|
+|`brainpoolP512t1`|12ms|25ms|
+|`secp192r1`|4ms|9ms|
+|`secp224r1`|4ms|10ms|
+|`secp256r1`|5ms|12ms|
+|`secp384r1`|8ms|18ms|
+|`secp521r1`|13ms|27ms|
 
 ### Quadratic Twist to Short Weierstrass with A=-3
 
-|                   | `SWUnsafeMath` | `SW_QT_ANeg3_Math` |
-|-------------------|----------------|--------------------|
-| `brainpoolP160r1` | 0.060          | 0.156              |
-| `brainpoolP192r1` | 0.075          | 0.187              |
-| `brainpoolP224r1` | 0.088          | 0.222              |
-| `brainpoolP256r1` | 0.103          | 0.251              |
-| `brainpoolP320r1` | 0.136          | 0.322              |
-| `brainpoolP384r1` | 0.172          | 0.387              |
-| `brainpoolP512r1` | 0.249          | 0.537              |
+|   |`SWUnsafeMath` |`SW_QT_ANeg3_Math` |
+|---|---|---|
+|`brainpoolP160r1`|3ms|7ms|
+|`brainpoolP192r1`|4ms|9ms|
+|`brainpoolP224r1`|4ms|10ms|
+|`brainpoolP256r1`|5ms|12ms|
+|`brainpoolP320r1`|7ms|15ms|
+|`brainpoolP384r1`|8ms|18ms|
+|`brainpoolP512r1`|12ms|25ms|
+
 
 ### Short Weierstrass (general fallback)
 
-|             | `SWUnsafeMath` |
-|-------------|----------------|
-| `secp192k1` | 0.074          |
-| `secp224k1` | 0.088          |
-| `secp256k1` | 0.103          |
+|   |`SWUnsafeMath` |
+|---|---|
+|`secp192k1`|4ms|
+|`secp224k1`|4ms|
+|`secp256k1`|5ms|
 
 
 ### Montgomery with birational mapping to Twisted Edwards (A=-1)
 
-|              | `MGUnsafeMath` | `MGXCalculator` | `MG_TwED_ANeg1_Math` |
-|--------------|----------------|-----------------|----------------------|
-| `curve25519` | 0.118          | 0.063           | 0.167                |
+|   |`MGUnsafeMath` |`MGXCalculator` |`MG_TwED_ANeg1_Math` |
+|---|---|---|---|
+|`curve25519`|6ms|3ms|8ms|
 
 
 ### Montgomery with birational mapping to Edwards (A=1)
 
-|            | `MGUnsafeMath` | `MGXCalculator` | `MG_ED_Math` |
-|------------|----------------|-----------------|--------------|
-| `curve448` | 0.237          | 0.117           | 0.269        |
+|   |`MGUnsafeMath` |`MGXCalculator` |`MG_ED_Math` |
+|---|---|---|---|
+|`curve448`|12ms|6ms|13ms|
 
 
 ### Twisted Edwards (A=-1)
 
-|                | `TwEDUnsafeMath` | `TwED_ANeg1_Math` |
-|----------------|------------------|-------------------|
-| `edwards25519` | 0.147            | 0.168             |
+|   |`TwEDUnsafeMath` |`TwED_ANeg1_Math` |
+|---|---|---|
+|`edwards25519`|7ms|8ms|
 
 
 ### Edwards
 
-|                   | `EDUnsafeMath` | `EDMath` |
-|-------------------|----------------|----------|
-| `curve448Edwards` | 0.293          | 0.269    |
-| `edwards448`      | 0.294          | 0.269    |
+|   |`EDUnsafeMath` |`EDMath` |
+|---|---|---|
+|`curve448EdwardsNegated`|14ms|13ms|
+|`edwards448`|14ms|13ms|
