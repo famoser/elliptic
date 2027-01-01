@@ -5,7 +5,7 @@
 [![Coverage Status](https://coveralls.io/repos/github/famoser/elliptic/badge.svg?branch=main)](https://coveralls.io/github/famoser/elliptic)
 
 This library provides low-level access to elliptic curve group computations.
-Extensively tested (100% branch coverage, 9k third-party integration tests) and hardened against side-channels. 100x faster than `paragonie/phpecc`.
+Extensively tested (100% branch coverage, 9k third-party integration tests) and hardened against side-channels. 50x faster than `paragonie/phpecc`, with better protections against side-channels.
 
 ## Overview
 
@@ -48,7 +48,6 @@ Main functionality:
 
 Measured on a 1900 Mhz i7-1370P (13th gen, 2023).
 
-Compared to the popular `paragonie/phpecc`, this library focuses on the math on the elliptic curves directly, and does not implement any cryptographic primitives. For this task, this library is around 100x [sic!] faster, while not performing significantly worse in terms of side-channels.
 
 ## Advanced
 

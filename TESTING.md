@@ -71,38 +71,25 @@ It holds that:
 
 
 
-## Hardened
-
-Overview:
-- The implementation is written in PHP and uses GMP for the large-number math. **Neither give any side-channel-free guarantees.**
-- The implementation carefully follows RFCs and standards, and hence the algorithms themselves do not trivially introduce side-channels.
-- Constant time behaviour, notably corresponding to crafted inputs, is assessed using tests.
-- Besides constant time, no other side-channel is explicitly tested for (e.g. caching, power).
+## Constant-time analysis
 
 Results:
-- The implementations are not constant time for crafted inputs (e.g., small points/factors, 2^n factors).
-- The hardened implementations perform better (i.e., adversary needs more accurate measurements to detect const-time violations).
+- `UnsafeMath` shows clear and multiple clusters for 0-points, small factors, 2^n factors.
+- `HardenedMath` shows different clusters for small factors, these clusters are much closer to the main cluster compared to `UnsafeMath`. Inside the main cluster, there are smaller clusters (i.e. the main cluster is also not fully const-time).
+- Overall, the adversary needs more accurate measurements to detect const-time violations for `HardenedMath`.
+- We note that neither PHP nor GMP give any side-channel-free guarantees.
 
-### Constant-time analysis
+Measurement method:
+- For each math, we choose one of the smaller curves available.
+- Corresponding to the curve, we find suitable third-party test-cases (as used in the integration tests). We extract their math operations (e.g. we do not measure hashing, point decoding, etc). All test-cases form a run.
+- We then measure multiple runs, discarding the 50% slowest runs (we either keep all test-cases of a run, or discard it in its entirety).
 
-Method:
-- Over each math, choosing one of the smaller curves available, we run the third-party test-cases.
-- We isolate the math operations (e.g. we do not measure hashing, point decoding, etc).
-- We do this multiple times, discarding the 50% slowest runs (we either keep all test-cases of a run, or discard it in its entirety).
-- We then cluster the test-cases according to their measured time, using the third-party test-cases to find reasons for non-const behaviour.
-- We assess the clusters visually, and document the variance inside the cluster (i.e. what span a single test-case occupies)
+Assessment method:
+- We cluster the test-cases according to their measured time.
+- We find reasons for the different clusters using the explanation inside the third-party test-cases.
+- We assess the clusters visually, and document the variance inside the cluster (the slowest from the fastest run inside the cluster).
 
-Result summary:
-- `UnsafeMath` implementations show clear and multiple clusters for small factors or 0-points
-- Hardened implementations show also different clusters for small factors, these are however closer to the main cluster
-- Inside the main cluster are also smaller clusters (i.e. the main cluster is also not const-time)
-
-Note: 
-`paragonie/phpecc` seems to leak less edge-cases (compared to `SW_QT_ANeg3_Math`).
-However, small points remain detectable, hence `paragonie/phpecc` is also not const-time.
-
-
-#### Hardened Maths
+### Hardened Maths
 
 `SW_ANeg3_Math`
 - 19.5 - 20 main cluster with variance of 0.1
@@ -133,7 +120,7 @@ However, small points remain detectable, hence `paragonie/phpecc` is also not co
 - No other clusters, but likely because testset is too small / has no special cases
 
 
-#### Unsafe maths
+### Unsafe maths
 
 `SWUnsafeMath`:
 - 7.5 - 8 main cluster with variance 0.1
@@ -154,7 +141,16 @@ However, small points remain detectable, hence `paragonie/phpecc` is also not co
 - No other clusters, but likely because testset is too small / has no special cases
 
 
-## Runtime
+### `paragonie/phpecc`
+
+`EDUnsafeMath`:
+- 2405 - 2424 main cluster, with clusters within with variance of 5
+- 2395 - 2405 outliers below, "point with coordinate x = 1 in left to right addition chain", with variance of 5  
+
+Hence `paragonie/phpecc` is also not const-time. While it does not leak specifically 0's, it leaks when points in the addition chain are of a specific form. These leaks are much more pronounced as variances observed for `SW_ANeg3_Math`. 
+
+
+## Performance
 
 Method:
 - The measurement is done on a ThinkPad X1 Gen11 (no turbo boost, CPU at 1900 Mhz).
@@ -240,3 +236,11 @@ There is a slight positive effect towards hardening (see section before), but `p
 |---|---|---|
 |`curve448EdwardsNegated`|14ms|13ms|
 |`edwards448`|14ms|13ms|
+
+
+### paragonie/phpecc
+
+|   |`PhpeccMath` |
+|---|---|
+|`nistp256` (=`secp256r1`) |568ms|
+|`brainpoolP256r1`|711ms|
