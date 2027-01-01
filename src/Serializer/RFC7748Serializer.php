@@ -2,12 +2,12 @@
 
 namespace Famoser\Elliptic\Serializer;
 
-use Famoser\Elliptic\Serializer\RFC7784\BinaryDecoder;
+use Famoser\Elliptic\Serializer\RFC7748\BinaryDecoder;
 
 /**
- * implements the decoding described in RFC 7784
+ * implements the decoding described in RFC 7748
  */
-class RFC7784Serializer
+class RFC7748Serializer
 {
     private readonly BinaryDecoder $decoder;
 

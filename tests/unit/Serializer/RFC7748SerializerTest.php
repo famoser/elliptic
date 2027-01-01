@@ -1,11 +1,11 @@
 <?php
 
-namespace Famoser\Elliptic\Tests\Serializer;
+namespace Famoser\Elliptic\Tests\Unit\Serializer;
 
-use Famoser\Elliptic\Serializer\RFC7784Serializer;
+use Famoser\Elliptic\Serializer\RFC7748Serializer;
 use PHPUnit\Framework\TestCase;
 
-class RFC7784SerializerTest extends TestCase
+class RFC7748SerializerTest extends TestCase
 {
     public function test25519(): void
     {
@@ -16,7 +16,7 @@ class RFC7784SerializerTest extends TestCase
         $uHex1 = 'e6db6867583030db3594c1a424b15f7c726624ec26b3353b10a903a6d0ab1c4c';
         $expectedU1 = gmp_init('34426434033919594451155107781188821651
      316167215306631574996226621102155684838', 10);
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $this->assertEquals(0, gmp_cmp($encoder->decodeScalar25519($scalarHex1), $expectedScalar1));
         $this->assertEquals(0, gmp_cmp($encoder->decodeUCoordinate($uHex1, 255), $expectedU1));
 
@@ -27,7 +27,7 @@ class RFC7784SerializerTest extends TestCase
         $uHex2 = 'e5210f12786811d3f4b7959d0538ae2c31dbe7106fc03c3efc4cd549c715a493';
         $expectedU2 = gmp_init('88838573511839298940907593866106493194
      17338800022198945255395922347792736741', 10);
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $this->assertEquals(0, gmp_cmp($encoder->decodeScalar25519($scalarHex2), $expectedScalar2));
         $this->assertEquals(0, gmp_cmp($encoder->decodeUCoordinate($uHex2, 255), $expectedU2));
     }
@@ -39,7 +39,7 @@ class RFC7784SerializerTest extends TestCase
      316167215306631574996226621102155684838', 10);
         $expectedUHex = 'e6db6867583030db3594c1a424b15f7c726624ec26b3353b10a903a6d0ab1c4c';
 
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $uHex = $encoder->encodeUCoordinate($u, 255);
         $this->assertEquals($expectedUHex, $uHex);
     }
@@ -57,7 +57,7 @@ class RFC7784SerializerTest extends TestCase
         $expectedU1 = gmp_init('382239910814107330116229961234899377031416365
      240571325148346555922438025162094455820962429
      142971339584360034337310079791515452463053830', 10);
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $this->assertEquals(0, gmp_cmp($encoder->decodeScalar448($scalarHex1), $expectedScalar1));
         $this->assertEquals(0, gmp_cmp($encoder->decodeUCoordinate($uHex1, 448), $expectedU1));
 
@@ -72,7 +72,7 @@ class RFC7784SerializerTest extends TestCase
         $expectedU2 = gmp_init('622761797758325444462922068431234180649590390
      024811299761625153767228042600197997696167956
      134770744996690267634159427999832340166786063', 10);
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $this->assertEquals(0, gmp_cmp($encoder->decodeScalar448($scalarHex2), $expectedScalar2));
         $this->assertEquals(0, gmp_cmp($encoder->decodeUCoordinate($uHex2, 448), $expectedU2));
     }
@@ -85,7 +85,7 @@ class RFC7784SerializerTest extends TestCase
      142971339584360034337310079791515452463053830', 10);
         $expectedUHex = '06fce640fa3487bfda5f6cf2d5263f8aad88334cbd07437f020f08f9814dc031ddbdc38c19c6da2583fa5429db94ada18aa7a7fb4ef8a086';
 
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $uHex = $encoder->encodeUCoordinate($u, 448);
         $this->assertEquals($expectedUHex, $uHex);
     }

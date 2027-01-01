@@ -1,9 +1,9 @@
 <?php
 
-namespace Famoser\Elliptic\Serializer\RFC7784;
+namespace Famoser\Elliptic\Serializer\RFC7748;
 
 /**
- * implements the decoding described in RFC 7784
+ * implements the decoding described in RFC 7748
  */
 class BinaryDecoder
 {

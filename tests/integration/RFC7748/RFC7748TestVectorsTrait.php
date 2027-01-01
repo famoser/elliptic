@@ -1,8 +1,8 @@
 <?php
 
-namespace Famoser\Elliptic\Tests\Integration\RFC7784;
+namespace Famoser\Elliptic\Tests\Integration\RFC7748;
 
-trait RFC7784TestVectorsTrait
+trait RFC7748TestVectorsTrait
 {
     public static function vectors25519(): array
     {
