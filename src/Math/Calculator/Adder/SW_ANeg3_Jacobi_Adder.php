@@ -81,7 +81,7 @@ trait SW_ANeg3_Jacobi_Adder
 
     /**
      * Algorithm 6: Exception-free point doubling
-     * Cost: 8M + 3S + 2mb + 21a (for M multiplication, S subtraction, mb multiplication by b, a additions)
+     * Cost: 8M + 3s + 2mb + 21a (for M multiplication, s subtraction, mb multiplication by b, a additions)
      */
     public function double(ProjectiveCoordinates $a): ProjectiveCoordinates
     {
