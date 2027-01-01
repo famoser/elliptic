@@ -4,9 +4,13 @@ namespace Famoser\Elliptic\Tests\Performance;
 
 use Famoser\Elliptic\Curves\CurveRepository;
 use Famoser\Elliptic\Math\MathFactory;
+use Famoser\Elliptic\Tests\Integration\Utils\MathAdapter\PhpeccMath;
 use Famoser\Elliptic\Tests\Performance\Collectors\CollectorInterface;
 use Famoser\Elliptic\Tests\Performance\Collectors\MathMulGCollector;
 use Famoser\Elliptic\Tests\Performance\Collectors\MGXCalculatorMulGCollector;
+use Mdanter\Ecc\EccFactory;
+use Mdanter\Ecc\Optimized\BP256;
+use Mdanter\Ecc\Optimized\P256;
 
 class Driver
 {
@@ -52,6 +56,14 @@ class Driver
 
         $measurementTargets[] = new MGXCalculatorMulGCollector('curve25519', $curveRepository->findByName('curve25519'));
         $measurementTargets[] = new MGXCalculatorMulGCollector('curve448', $curveRepository->findByName('curve448'));
+
+        $brainpool256r1 = $curveRepository->findByName('brainpool256r1');
+        $math = new PhpeccMath($brainpool256r1, EccFactory::getBrainpoolCurves()->optimizedCurve256r1(), new BP256());
+        $measurementTargets[] = new MathMulGCollector('brainpool256r1', $brainpool256r1, $math);
+
+        $nistp256 = $curveRepository->findByName('nistp256');
+        $math = new PhpeccMath($brainpool256r1, EccFactory::getNistCurves()->optimizedCurve256(), new P256());
+        $measurementTargets[] = new MathMulGCollector('nistp256', $nistp256, $math);
 
         return $measurementTargets;
     }
