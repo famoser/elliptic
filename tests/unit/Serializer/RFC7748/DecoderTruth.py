@@ -1,4 +1,4 @@
-# Python pseudo-code from RFC7784, patched to make it work. Notably, the following changes:
+# Python pseudo-code from RFC7748, patched to make it work. Notably, the following changes:
 # - Replace [ord(b) for b in k] by list(bytes.fromhex(u))
 # - Cast argument to range (in decodeLittleEndian) to int()
 

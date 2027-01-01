@@ -1,17 +1,17 @@
 <?php
 
-namespace Famoser\Elliptic\Tests\Integration\RFC7784;
+namespace Famoser\Elliptic\Tests\Integration\RFC7748;
 
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
 use Famoser\Elliptic\Serializer\PointDecoder\MGPointDecoder;
 use Famoser\Elliptic\Serializer\PointDecoder\PointDecoderException;
-use Famoser\Elliptic\Serializer\RFC7784Serializer;
+use Famoser\Elliptic\Serializer\RFC7748Serializer;
 use PHPUnit\Framework\TestCase;
 
 class MG_TwED_MathTest extends TestCase
 {
-    use RFC7784TestVectorsTrait;
+    use RFC7748TestVectorsTrait;
 
     /**
      * @dataProvider vectors25519
@@ -23,7 +23,7 @@ class MG_TwED_MathTest extends TestCase
         $twistedEdwardsCurve = BernsteinCurveFactory::edwards25519();
         $calculator = new MG_TwED_ANeg1_Math($curve, $birationalMapping, $twistedEdwardsCurve);
 
-        $decoder = new RFC7784Serializer();
+        $decoder = new RFC7748Serializer();
         $scalar = $decoder->decodeScalar25519($scalar);
         $u = $decoder->decodeUCoordinate($u, 255);
 

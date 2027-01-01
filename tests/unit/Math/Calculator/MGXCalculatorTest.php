@@ -4,7 +4,7 @@ namespace Famoser\Elliptic\Tests\Unit\Math\Calculator;
 
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Math\Calculator\MGXCalculator;
-use Famoser\Elliptic\Serializer\RFC7784Serializer;
+use Famoser\Elliptic\Serializer\RFC7748Serializer;
 use PHPUnit\Framework\TestCase;
 
 class MGXCalculatorTest extends TestCase
@@ -19,7 +19,7 @@ class MGXCalculatorTest extends TestCase
         $curve = BernsteinCurveFactory::curve25519();
         $calculator = new MGXCalculator($curve);
 
-        $decoder = new RFC7784Serializer();
+        $decoder = new RFC7748Serializer();
         $scalar = $decoder->decodeScalar25519($scalar);
         $u = $decoder->decodeUCoordinate($u, 255);
 

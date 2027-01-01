@@ -6,9 +6,9 @@ namespace Famoser\Elliptic\Tests\Integration\Utils\EdDSA;
 
 use Famoser\Elliptic\Math\MathInterface;
 use Famoser\Elliptic\Primitives\Point;
-use Famoser\Elliptic\Serializer\RFC7784\BinaryDecoder;
+use Famoser\Elliptic\Serializer\RFC7748\BinaryDecoder;
 use Famoser\Elliptic\Serializer\PointDecoder\PointYDecoderInterface;
-use Famoser\Elliptic\Serializer\RFC7784Serializer;
+use Famoser\Elliptic\Serializer\RFC7748Serializer;
 
 /**
  * implements EdDSA according to RFC8032
@@ -56,7 +56,7 @@ abstract class AbstractEdDSASigner
 
     private function decompressPoint(string $pointHex): Point
     {
-        $decoder = new RFC7784Serializer();
+        $decoder = new RFC7748Serializer();
         $y = $decoder->decodeUCoordinate($pointHex, $this->byteSize * 8 - 1);
 
         $signByte = substr($pointHex, strlen($pointHex) - 2);

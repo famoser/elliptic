@@ -12,7 +12,7 @@ use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\MGUnsafeMath;
 use Famoser\Elliptic\Serializer\PointDecoder\MGPointDecoder;
 use Famoser\Elliptic\Serializer\PointDecoder\PointDecoderException;
-use Famoser\Elliptic\Serializer\RFC7784Serializer;
+use Famoser\Elliptic\Serializer\RFC7748Serializer;
 use Famoser\Elliptic\Tests\Integration\WycheProof\Utils\FixturesRepository;
 use Famoser\Elliptic\Tests\Integration\WycheProof\Utils\WycheProofConstants;
 use PHPUnit\Framework\TestCase;
@@ -32,7 +32,7 @@ class XdhTest extends TestCase
         $curve = BernsteinCurveFactory::curve25519();
         $calculator = new MGXCalculator($curve);
 
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $publicU = $encoder->decodeUCoordinate($public, 255);
         $decodedPrivate = $encoder->decodeScalar25519($private);
         $sharedSecret = $calculator->mul($publicU, $decodedPrivate);
@@ -58,7 +58,7 @@ class XdhTest extends TestCase
         $unsafeMath = new ClampedMath(new MGUnsafeMath($curve));
         $rfcMath = new MGXCalculator($curve);
 
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $publicU = $encoder->decodeUCoordinate($public, 255);
         $decodedPrivate = $encoder->decodeScalar25519($private);
 
@@ -103,7 +103,7 @@ class XdhTest extends TestCase
         $curve = BernsteinCurveFactory::curve448();
         $calculator = new MGXCalculator($curve);
 
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $publicU = $encoder->decodeUCoordinate($public, 448);
         $decodedPrivate = $encoder->decodeScalar448($private);
         $sharedSecret = $calculator->mul($publicU, $decodedPrivate);
@@ -129,7 +129,7 @@ class XdhTest extends TestCase
         $math = new ClampedMath(new MG_ED_Math($curve, $map, $targetCurve));
         $rfcMath = new MGXCalculator($curve);
 
-        $encoder = new RFC7784Serializer();
+        $encoder = new RFC7748Serializer();
         $publicU = $encoder->decodeUCoordinate($public, 448);
         $decodedPrivate = $encoder->decodeScalar448($private);
 

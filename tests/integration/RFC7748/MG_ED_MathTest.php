@@ -1,17 +1,17 @@
 <?php
 
-namespace Famoser\Elliptic\Tests\Integration\RFC7784;
+namespace Famoser\Elliptic\Tests\Integration\RFC7748;
 
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Math\MG_ED_Math;
 use Famoser\Elliptic\Serializer\PointDecoder\MGPointDecoder;
 use Famoser\Elliptic\Serializer\PointDecoder\PointDecoderException;
-use Famoser\Elliptic\Serializer\RFC7784Serializer;
+use Famoser\Elliptic\Serializer\RFC7748Serializer;
 use PHPUnit\Framework\TestCase;
 
 class MG_ED_MathTest extends TestCase
 {
-    use RFC7784TestVectorsTrait;
+    use RFC7748TestVectorsTrait;
 
     /**
      * @dataProvider vectors448
@@ -23,7 +23,7 @@ class MG_ED_MathTest extends TestCase
         $edwardsCurve = BernsteinCurveFactory::curve448EdwardsNegated();
         $calculator = new MG_ED_Math($curve, $birationalMapping, $edwardsCurve);
 
-        $decoder = new RFC7784Serializer();
+        $decoder = new RFC7748Serializer();
         $scalar = $decoder->decodeScalar448($scalar);
         $u = $decoder->decodeUCoordinate($u, 448);
 
