@@ -57,12 +57,12 @@ class Driver
         $measurementTargets[] = new MGXCalculatorMulGCollector('curve25519', $curveRepository->findByName('curve25519'));
         $measurementTargets[] = new MGXCalculatorMulGCollector('curve448', $curveRepository->findByName('curve448'));
 
-        $brainpool256r1 = $curveRepository->findByName('brainpool256r1');
-        $math = new PhpeccMath($brainpool256r1, EccFactory::getBrainpoolCurves()->optimizedCurve256r1(), new BP256());
-        $measurementTargets[] = new MathMulGCollector('brainpool256r1', $brainpool256r1, $math);
+        $brainpoolP256r1 = $curveRepository->findByName('brainpoolP256r1');
+        $math = new PhpeccMath($brainpoolP256r1, EccFactory::getBrainpoolCurves()->optimizedCurve256r1(), new BP256());
+        $measurementTargets[] = new MathMulGCollector('brainpoolP256r1', $brainpoolP256r1, $math);
 
         $nistp256 = $curveRepository->findByName('nistp256');
-        $math = new PhpeccMath($brainpool256r1, EccFactory::getNistCurves()->optimizedCurve256(), new P256());
+        $math = new PhpeccMath($nistp256, EccFactory::getNistCurves()->optimizedCurve256(), new P256());
         $measurementTargets[] = new MathMulGCollector('nistp256', $nistp256, $math);
 
         return $measurementTargets;
