@@ -98,6 +98,11 @@ Assessment method:
 - 19 for factor = smallish
 - 18 for factor = 0
 
+`SW_A0_Math`
+- 13.2 - 13.6 main cluster with variance of 0.1
+- 12.8 for point = smallish
+- 12.2 for factor = 0
+
 `SW_QT_ANeg3_Math`:
 - 19.6 - 20.1 main cluster with variance of 0.1
 - 19.4 for point with lots of zeros (e.g. 2^128)
