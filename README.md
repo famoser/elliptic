@@ -40,6 +40,7 @@ Main functionality:
 | Curves          | `mul` | Math                |
 |---------------------------|---------|------------------------------|
 | `secp*r1`, `brainpool*t1` | 12ms    | `SW_ANeg3_Math`              |
+| `secp*k1` | 18ms    | `SW_A0_Math`              |
 | `brainpool*r1`            | 12ms    | `SW_QT_ANeg3_Math`           |
 | `curve25519`              | 8ms     | `MG_TwED_ANeg1_Math`         |
 | `edwards25519`            | 8ms     | `TwED_ANeg1_Math`            |

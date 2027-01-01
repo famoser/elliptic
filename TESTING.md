@@ -188,6 +188,7 @@ There is a slight positive effect towards hardening (see section before), but `p
 |`secp384r1`|8ms|18ms|
 |`secp521r1`|13ms|27ms|
 
+
 ### Quadratic Twist to Short Weierstrass with A=-3
 
 |   |`SWUnsafeMath` |`SW_QT_ANeg3_Math` |
@@ -201,13 +202,13 @@ There is a slight positive effect towards hardening (see section before), but `p
 |`brainpoolP512r1`|12ms|25ms|
 
 
-### Short Weierstrass (general fallback)
+### Short Weierstrass with A=0
 
-|   |`SWUnsafeMath` |
-|---|---|
-|`secp192k1`|4ms|
-|`secp224k1`|4ms|
-|`secp256k1`|5ms|
+|   |`SWUnsafeMath` |`SW_A0_Math` |
+|---|---|---|
+|`secp192k1`|7ms|13ms|
+|`secp224k1`|8ms|16ms|
+|`secp256k1`|10ms|18ms|
 
 
 ### Montgomery with birational mapping to Twisted Edwards (A=-1)
