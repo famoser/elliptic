@@ -5,7 +5,9 @@
 [![Coverage Status](https://coveralls.io/repos/github/famoser/elliptic/badge.svg?branch=main)](https://coveralls.io/github/famoser/elliptic)
 
 This library provides low-level access to elliptic curve group computations.
-Extensively tested (100% branch coverage, 9k third-party integration tests) and hardened against side-channels.
+Extensively tested (100% branch coverage, 9k third-party integration tests) and hardened against side-channels. 100x faster than `paragonie/phpecc`.
+
+## Overview
 
 ```php
 // get curves from SEC, brainpool and bernstein
@@ -27,42 +29,42 @@ $serializer = SECSerializer::createFromMath($math);
 echo $serializer->serialize($GA);
 ```
 
-Functionality overview:
+Main functionality:
 - Curves: Use `SEC2`, `brainpool` and the bernstein curves (`curve25519` and `curve448`).
 - Math: Operate on the curves using `add`, `double` and `mul`.
 - Serializer: Serialize from and to hex with the `SECSerializer` or `RFC7784Serializer` (for bernstein curves).
 
-There are some low-level features if you know what you are doing:
-- Decoders: Recover points given only an x or y coordinate.
-- Co-factors: For the bernstein curves, there is a `CofactorValidator` and `ClampedMath` that may be useful.
 
-Compared to the popular `paragonie/phpecc`, this library focuses on the math on the elliptic curves directly, and does not implement any cryptographic primitives. 
-For this task, this library is around 100x [sic!] faster, while not performing significantly worse in terms of side-channels.
+ ## Performance
 
-## Math overview
+| Curves          | `mul` | Math                |
+|---------------------------|---------|------------------------------|
+| `secp*r1`, `brainpool*t1` | 12ms    | `SW_ANeg3_Math`              |
+| `brainpool*r1`            | 12ms    | `SW_QT_ANeg3_Math`           |
+| `curve25519`              | 8ms     | `MG_TwED_ANeg1_Math`         |
+| `edwards25519`            | 8ms     | `TwED_ANeg1_Math`            |
+| `edwards448`              | 13ms     | `EDMath`                     |
+| `curve448`                | 13ms    | `MG_ED_Math`                 |
 
-There are two types of math:
-- Unsafe implementations (`$repository->createUnsafeMath($curve)`): Simply implement the addition and double formulas for the given curve type (`$repository->createUnsafeMath($curve)`).
-- Hardened implementations (`$repository->createHardenedMath($curve)`): Follow specifications and RFCs that notably aim to reduce the effectiveness of side-channels (side-channels may allow an adversary to recover the input to the algorithms, e.g. private key material, by observing the environment, e.g. time and power usage of the CPU).
+Measured on a 1900 Mhz i7-1370P (13th gen, 2023).
 
-All curves, except the `secp*k1` and the `brainpool*r1` variants, have hardened implementations available. Unless you have a good reason, you should use these hardened implementations.
+Compared to the popular `paragonie/phpecc`, this library focuses on the math on the elliptic curves directly, and does not implement any cryptographic primitives. For this task, this library is around 100x [sic!] faster, while not performing significantly worse in terms of side-channels.
 
-| Hardened Math                | Supported Curves                                       | Hardened                    | Runtime |
-|------------------------------|--------------------------------------------------------|-----------------------------|---------|
-| `SW_ANeg3_Math`              | `secp*r1`, `brainpool*t1`                              | :warning::warning:          | 4       |
-| `SW_QT_ANeg3_Math`           | `brainpool*r1`                                         | :warning::warning:          | 4       |
-| `MGXCalculator` (`mul` only) | `curve25519`, `curve448`                               | :warning::warning::warning: | 1       |
-| `MG_TwED_ANeg1_Math`         | `curve25519`                                           | :warning:                   | 2.5     |
-| `TwED_ANeg1_Math`            | `edwards25519`                                         | :grey_question:             | 2.5     |
-| `EDMath`                     | `edwards448`                                           | :grey_question:             | 2       |
-| `MG_ED_Math`                 | `curve448`                                             | :grey_question:             | 2       |
+## Advanced
 
-Hardened:
-- No implementation can be shown constant-time, and other side-channels are not quantitively assessed.
-- Implementations finish faster with adversarial input (points and factors close to 0) vs random input. This is due to GMP, the underlying library used for large number math, and cannot be fixed.
-- Unsafe maths show 50% variance in execution time, hardened math between 3% (`MG_TwED_ANeg1_Math`) and 15% (`MGXCalculator`)
 
-Runtime:
-- Denoted is execution time of mul in some unit; hence lower is better.
-- `MGXCalculator` performs best, but is no full math implementation (no `double`, no `add`).
-- The unsafe variants of SW are 2x faster, the unsafe variant of MG is 1.5x faster.
+### RFC7784 Multiplication
+
+The multiplication procedure as specified in RFC 7784 is implemented in `MGXCalculator`.
+
+
+Note that `MGXCalculator` is not a full math implementation, and provides only `mul`. For this task it is however `2x` faster than the full math implementation, with a runtime of `3ms` per `mul`. 
+
+### Hardened vs Unsafe Math
+
+Recommended is to use the hardened implementations (`$repository->createHardenedMath($curve)`). These follow specifications and RFCs that notably aim to reduce the effectiveness of side-channels. Side-channels may allow an adversary to recover the input to the algorithms, e.g. private key material, by observing the environment, e.g. time and power usage of the CPU. All curves, except the `secp*k1` and the `brainpool*r1` variants, have hardened implementations available.
+
+The hardened implementations are not fully constant-time, and other side-channels are not quantitively assessed. In general, implementations finish faster with adversarial input (points and factors close to 0) vs random input. This is due to GMP, the underlying library used for large number math, and cannot be fixed. However, while unsafe math shows up to `50%` variance in execution time, hardened math shows below `3%` with a resolution of `0.3ms` (differences the adversary needs to be able to detect). Even lower resolution has `MGXCalculator`, where the adversary would need to measure differences of `0.03ms`.
+
+The hardened implementations are however slower than their unsafe equivalents (`$repository->createUnsafeMath($curve)`). For Short Weierstrass, the difference is `2x`, and for Montgomery it is `1.5x`. For (Twisted) Edwards curves, the performance is roughly the same for hardened and unsafe.
+
