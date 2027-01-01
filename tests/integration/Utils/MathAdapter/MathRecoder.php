@@ -47,7 +47,7 @@ class MathRecoder implements MathInterface
     public function add(Point $a, Point $b): Point
     {
         $this->operations[$this->context][] = ['add', [$a, $b]];
-        return $this->math->double($a);
+        return $this->math->add($a, $b);
     }
 
     public function mulG(\GMP $factor): Point
