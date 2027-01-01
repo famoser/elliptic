@@ -3,8 +3,6 @@
 namespace Famoser\Elliptic\Math\Calculator;
 
 use Famoser\Elliptic\Math\Calculator\Adder\SW_A0_Jacobi_Adder;
-use Famoser\Elliptic\Math\Calculator\Adder\SW_ANeg3_Jacobi_Adder;
-use Famoser\Elliptic\Math\Calculator\Coordinator\JacobiCoordinator;
 use Famoser\Elliptic\Math\Calculator\Coordinator\ProjectiveZ0Coordinator;
 use Famoser\Elliptic\Math\Calculator\Multiplicator\MultiplicationCalculator;
 use Famoser\Elliptic\Math\Calculator\Swapper\ProjectiveSwapper;
@@ -19,7 +17,7 @@ use Famoser\Elliptic\Primitives\CurveType;
  */
 class SW_A0_Calculator extends AbstractCalculator
 {
-    use JacobiCoordinator;
+    use ProjectiveZ0Coordinator;
     use SW_A0_Jacobi_Adder;
     use ProjectiveSwapper;
 
