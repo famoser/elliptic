@@ -10,6 +10,7 @@ use Famoser\Elliptic\Math\EDMath;
 use Famoser\Elliptic\Math\EDUnsafeMath;
 use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\MGUnsafeMath;
+use Famoser\Elliptic\Math\SW_A0_Math;
 use Famoser\Elliptic\Math\SW_ANeg3_Math;
 use Famoser\Elliptic\Math\SW_QT_ANeg3_Math;
 use Famoser\Elliptic\Math\SWUnsafeMath;
@@ -60,6 +61,7 @@ class Driver
         $collectors = [
             // hardened math test
             fn () => EcdsaShaCollectorFactory::createFromWycheSha256('secp192r1', new SW_ANeg3_Math($repo->findByName('secp192r1'))),
+            fn () => EcdsaShaCollectorFactory::createFromWycheSha256('secp192k1', new SW_A0_Math($repo->findByName('secp192k1'))),
             fn () => EcdsaShaCollectorFactory::createFromRooterberg('brainpool_p192r1', $brainpoolP192r1Math, 224),
             fn () => XdhCollectorFactory::createForCurve25519Calculator(new MGXCalculator(BernsteinCurveFactory::curve25519())),
             fn () => XdhCollectorFactory::createForCurve25519Math($curve25519Math),
