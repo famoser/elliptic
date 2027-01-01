@@ -39,10 +39,11 @@ It holds that:
 | Curve            | Math                 | WycheProof        | Rooterberg |
 |------------------|----------------------|-------------------|------------|
 | `secp192k1`      | `SWUnsafeMath`       | ecdsa(190)        |            |
+| `secp192k1`      | `SW_ANeg3_Math`       | ecdsa(190)        |            |
 | `secp192r1`      | `SW_ANeg3_Math`      | ecdsa(192)        |            |
-| `secp224k1`      | `SWUnsafeMath`       |                   | ecdsa(384) |
+| `secp224k1`      | `SW_ANeg3_Math`       |                   | ecdsa(384) |
 | `secp224r1`      | `SW_ANeg3_Math`      |                   | ecdsa(384) |
-| `secp256k1`      | `SWUnsafeMath`       | ecdh(238)         |            |
+| `secp256k1`      | `SW_ANeg3_Math`       | ecdh(184)         |            |
 | `secp256r1`      | `SW_ANeg3_Math`      | ecdh_ecpoint(216) |            |
 | `secp384r1`      | `SW_ANeg3_Math`      | ecdh_ecpoint(182) |            |
 | `secp521r1`      | `SW_ANeg3_Math`      | ecdh_ecpoint(237) |            |
