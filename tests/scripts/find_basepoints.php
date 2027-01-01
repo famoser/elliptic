@@ -3,7 +3,7 @@
 use Famoser\Elliptic\Curves\BernsteinCurveFactory;
 use Famoser\Elliptic\Math\EDMath;
 use Famoser\Elliptic\Serializer\PointDecoder\EDPointDecoder;
-use Famoser\Elliptic\Serializer\RFC7784Serializer;
+use Famoser\Elliptic\Serializer\RFC7748Serializer;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -14,7 +14,7 @@ $math = new EDMath($curve);
 $knownBasepoints = [];
 while (true) {
     $randomPoint = bin2hex(random_bytes(64));
-    $deserializer = new RFC7784Serializer();
+    $deserializer = new RFC7748Serializer();
     try {
         $uCoordinate = $deserializer->decodeUCoordinate($randomPoint, 255);
         $point = $decoder->fromXCoordinate($uCoordinate, true);
