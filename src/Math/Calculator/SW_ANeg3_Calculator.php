@@ -3,7 +3,7 @@
 namespace Famoser\Elliptic\Math\Calculator;
 
 use Famoser\Elliptic\Math\Calculator\Adder\SW_ANeg3_Adder;
-use Famoser\Elliptic\Math\Calculator\Coordinator\ProjectiveZ0Coordinator;
+use Famoser\Elliptic\Math\Calculator\Coordinator\ProjectiveInfinityCoordinator;
 use Famoser\Elliptic\Math\Calculator\Multiplicator\MultiplicationCalculator;
 use Famoser\Elliptic\Math\Calculator\Swapper\ProjectiveSwapper;
 use Famoser\Elliptic\Math\Primitives\ProjectiveCoordinates;
@@ -17,7 +17,7 @@ use Famoser\Elliptic\Primitives\CurveType;
  */
 class SW_ANeg3_Calculator extends AbstractCalculator
 {
-    use ProjectiveZ0Coordinator;
+    use ProjectiveInfinityCoordinator;
     use SW_ANeg3_Adder;
     use ProjectiveSwapper;
 

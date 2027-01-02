@@ -3,7 +3,7 @@
 namespace Famoser\Elliptic\Math\Calculator;
 
 use Famoser\Elliptic\Math\Calculator\Adder\SWUnsafeAdder;
-use Famoser\Elliptic\Math\Calculator\Coordinator\PointCoordinator;
+use Famoser\Elliptic\Math\Calculator\Coordinator\PointInfinityCoordinator;
 use Famoser\Elliptic\Math\Calculator\Multiplicator\MultiplicationCalculator;
 use Famoser\Elliptic\Math\Calculator\Swapper\PointSwapper;
 use Famoser\Elliptic\Primitives\Curve;
@@ -17,7 +17,7 @@ use Famoser\Elliptic\Primitives\Point;
  */
 class SWUnsafeCalculator extends AbstractCalculator
 {
-    use PointCoordinator; // The identity is equal to infinity, which is at (0,0)
+    use PointInfinityCoordinator; // The identity is equal to infinity, and the infinity is at (0,1)
     use SWUnsafeAdder;
     use PointSwapper;
 
