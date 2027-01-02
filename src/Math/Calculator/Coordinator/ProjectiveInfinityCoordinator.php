@@ -9,7 +9,7 @@ use Famoser\Elliptic\Primitives\Point;
 /**
  * Projective coordinates (X,Y,Z) chosen such that affine coordinates (x=X/Z, y=Y/Z).
  */
-trait ProjectiveZ0Coordinator
+trait ProjectiveInfinityCoordinator
 {
     use ProjectiveRecoverAffineTrait;
 
@@ -17,7 +17,7 @@ trait ProjectiveZ0Coordinator
     {
         // for Z = 1, it holds that X = x and Y = y
         if (gmp_cmp($point->x, 0) === 0 && gmp_cmp($point->y, 0) === 0) {
-            return $this->getIdentity();
+            return $this->getInfinity();
         }
 
         return new ProjectiveCoordinates($point->x, $point->y, gmp_init(1));
@@ -30,10 +30,20 @@ trait ProjectiveZ0Coordinator
 
     public function getIdentity(): ProjectiveCoordinates
     {
-        return new ProjectiveCoordinates(gmp_init(0), gmp_init(1), gmp_init(0));
+        return $this->getInfinity();
     }
 
     public function isIdentity(ProjectiveCoordinates $point): bool
+    {
+        return $this->isInfinity($point);
+    }
+
+    public function getInfinity(): ProjectiveCoordinates
+    {
+        return new ProjectiveCoordinates(gmp_init(0), gmp_init(1), gmp_init(0));
+    }
+
+    public function isInfinity(ProjectiveCoordinates $point): bool
     {
         return gmp_cmp($point->Z, 0) === 0;
     }
