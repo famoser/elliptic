@@ -12,6 +12,7 @@ interface MathInterface
     public function isIdentity(Point $point): bool;
     public function getIdentity(): Point;
 
+    public function negate(Point $point): Point;
     public function add(Point $a, Point $b): Point;
     public function double(Point $a): Point;
     public function mul(Point $point, \GMP $factor): Point;

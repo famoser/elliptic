@@ -11,7 +11,7 @@ use Famoser\Elliptic\Primitives\Point;
  */
 trait MGUnsafeAdder
 {
-    use UnsafeSECAdderTrait;
+    use UnsafeAdderTrait;
 
     private function addRule4(Point $a, Point $b): Point
     {

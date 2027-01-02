@@ -19,6 +19,11 @@ use Famoser\Elliptic\Math\Primitives\ProjectiveCoordinates;
  */
 trait EDAdder
 {
+    public function negate(ProjectiveCoordinates $point): ProjectiveCoordinates
+    {
+        return new ProjectiveCoordinates($this->field->neg($point->X), $point->Y, $point->Z);
+    }
+
     /**
      * Algorithm 5.2.4: Complete point addition (rfc8032)
      * Equivalent to algorithm at the end of page 9 in https://eprint.iacr.org/2007/286.pdf

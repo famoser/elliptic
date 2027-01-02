@@ -129,6 +129,20 @@ class SanityTest extends TestCase
     /**
      * @dataProvider maths
      */
+    public function testNegate(string $curveName, MathInterface $math): void
+    {
+        $curve = $math->getCurve();
+
+        // (G + -G) = O
+        $negation = $math->negate($curve->getG());
+        $expected = $math->add($negation, $curve->getG());
+
+        $this->assertObjectEquals($expected, $math->getIdentity());
+    }
+
+    /**
+     * @dataProvider maths
+     */
     public function testMulHMultipliesByCofactor(string $curveName, MathInterface $math): void
     {
         $curve = $math->getCurve();

@@ -8,6 +8,15 @@ trait TwistedMathTrait
 {
     use MathIdentityTrait;
 
+    public function negate(Point $point): Point
+    {
+        $twisted = $this->twister->twistPoint($point);
+
+        $twistedResult = $this->math->negate($twisted);
+
+        return $this->twister->untwistPoint($twistedResult);
+    }
+
     public function add(Point $a, Point $b): Point
     {
         $twistedA = $this->twister->twistPoint($a);
