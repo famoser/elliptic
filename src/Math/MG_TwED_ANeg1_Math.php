@@ -3,6 +3,7 @@
 namespace Famoser\Elliptic\Math;
 
 use Famoser\Elliptic\Math\Traits\BirationalMapMathTrait;
+use Famoser\Elliptic\Math\Traits\MathInfinityTrait;
 use Famoser\Elliptic\Primitives\BirationalMap;
 use Famoser\Elliptic\Primitives\Curve;
 
@@ -11,9 +12,10 @@ use Famoser\Elliptic\Primitives\Curve;
  *
  * Some hardening against side-channels has been done.
  */
-class MG_TwED_ANeg1_Math extends AbstractMath
+class MG_TwED_ANeg1_Math extends AbstractMath implements MathInfinityInterface
 {
     use BirationalMapMathTrait;
+    use MathInfinityTrait;
 
     private readonly TwED_ANeg1_Math $math;
 

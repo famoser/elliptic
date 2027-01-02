@@ -3,6 +3,7 @@
 namespace Famoser\Elliptic\Math;
 
 use Famoser\Elliptic\Math\Calculator\SW_ANeg3_Calculator;
+use Famoser\Elliptic\Math\Traits\MathInfinityTrait;
 use Famoser\Elliptic\Math\Traits\NativeCalculatorTrait;
 use Famoser\Elliptic\Primitives\Curve;
 
@@ -11,9 +12,10 @@ use Famoser\Elliptic\Primitives\Curve;
  *
  * Some hardening against side-channels has been done.
  */
-class SW_ANeg3_Math extends AbstractMath
+class SW_ANeg3_Math extends AbstractMath implements MathInfinityInterface
 {
     use NativeCalculatorTrait;
+    use MathInfinityTrait;
 
     private readonly SW_ANeg3_Calculator $calculator;
 

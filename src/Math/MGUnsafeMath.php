@@ -4,6 +4,7 @@ namespace Famoser\Elliptic\Math;
 
 use Famoser\Elliptic\Math\Calculator\MGUnsafeCalculator;
 use Famoser\Elliptic\Math\Traits\CalculatorTrait;
+use Famoser\Elliptic\Math\Traits\MathInfinityTrait;
 use Famoser\Elliptic\Primitives\Curve;
 
 /**
@@ -11,9 +12,10 @@ use Famoser\Elliptic\Primitives\Curve;
  *
  * This is in general unsafe, as not hardened against side-channels.
  */
-class MGUnsafeMath extends AbstractMath
+class MGUnsafeMath extends AbstractMath implements MathInfinityInterface
 {
     use CalculatorTrait;
+    use MathInfinityTrait;
 
     private readonly MGUnsafeCalculator $calculator;
 
