@@ -14,6 +14,10 @@ class MathFactory
     {
     }
 
+    /**
+     * Creates unsafe math that is not hardened against side-channels.
+     * In general, you should not use this.
+     */
     public function createUnsafeMath(Curve $curve): MathInterface
     {
         return match ($curve->getType()) {
@@ -24,6 +28,11 @@ class MathFactory
         };
     }
 
+    /**
+     * Creates math hardened against side-channels.
+     *
+     * Assumes that $curve has been resolved over the CurveRepository.
+     */
     public function createHardenedMath(Curve $curve): ?MathInterface
     {
         $curveName = $this->curveRepository->getCanonicalName($curve);
