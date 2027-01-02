@@ -7,6 +7,7 @@ use Famoser\Elliptic\Curves\BrainpoolCurveFactory;
 use Famoser\Elliptic\Curves\SEC2CurveFactory;
 use Famoser\Elliptic\Math\EDMath;
 use Famoser\Elliptic\Math\EDUnsafeMath;
+use Famoser\Elliptic\Math\MathInfinityInterface;
 use Famoser\Elliptic\Math\MathInterface;
 use Famoser\Elliptic\Math\MG_ED_Math;
 use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
@@ -18,6 +19,7 @@ use Famoser\Elliptic\Math\SWUnsafeMath;
 use Famoser\Elliptic\Math\TwED_ANeg1_Math;
 use Famoser\Elliptic\Math\TwEDUnsafeMath;
 use Famoser\Elliptic\Primitives\Point;
+use Famoser\Elliptic\Tests\Math\ClampedMathTest;
 use PHPUnit\Framework\TestCase;
 
 class SanityTest extends TestCase
@@ -104,6 +106,9 @@ class SanityTest extends TestCase
             $testsets[$name . "_" . EDMath::class] = [$name, new EDMath($curve)];
             $testsets[$name . "_" . EDUnsafeMath::class] = [$name, new EDUnsafeMath($curve)];
         }
+        foreach ($twistedEdwardsCurves as $name => $curve) {
+            $testsets[$name . "_" . ClampedMathTest::class] = [$name, new TwED_ANeg1_Math($curve)];
+        }
 
         return $testsets;
     }
@@ -181,5 +186,18 @@ class SanityTest extends TestCase
         $actual = $math->add($curve->getG(), $negativeG);
 
         $this->assertTrue($math->isIdentity($actual));
+    }
+
+    /**
+     * @dataProvider maths
+     */
+    public function testInfinity(string $curveName, MathInterface $math): void
+    {
+        if (!$math instanceof MathInfinityInterface) {
+            $this->markTestSkipped("No infinity for this curve type.");
+        } else {
+            $this->assertTrue($math->isIdentity($math->getInfinity()));
+            $this->assertTrue($math->isInfinity($math->getIdentity()));
+        }
     }
 }
