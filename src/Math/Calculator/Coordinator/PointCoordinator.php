@@ -4,7 +4,7 @@ namespace Famoser\Elliptic\Math\Calculator\Coordinator;
 
 use Famoser\Elliptic\Primitives\Point;
 
-trait Point01Coordinator
+trait PointCoordinator
 {
     public function getIdentity(): Point
     {
