@@ -19,6 +19,11 @@ use Famoser\Elliptic\Primitives\Point;
  */
 trait SW_A0_Adder
 {
+    public function negate(ProjectiveCoordinates $point): ProjectiveCoordinates
+    {
+        return new ProjectiveCoordinates($point->X, $this->field->neg($point->Y), $point->Z);
+    }
+
     /**
      * Algorithm 7: Complete, projective point addition
      * Cost: 12M + 2m3b + 19a (for M multiplication, m3b multiplication by 3b, a additions)

@@ -5,11 +5,16 @@ namespace Famoser\Elliptic\Math\Calculator\Adder;
 use Famoser\Elliptic\Primitives\Point;
 
 /**
- * General edge-cases from https://www.secg.org/SEC1-Ver-1.0.pdf (2.2.1)
- * Then calls curve-specific formulas
+ * Rules from https://www.secg.org/SEC1-Ver-1.0.pdf (2.2.1), formulated for short weiherstrass
+ * They also apply to montgomery curves, as negation works the same.
  */
-trait UnsafeSECAdderTrait
+trait UnsafeAdderTrait
 {
+    public function negate(Point $point): Point
+    {
+        return new Point($point->x, $this->field->neg($point->y));
+    }
+
     public function add(Point $a, Point $b): Point
     {
         // rule 1 & 2

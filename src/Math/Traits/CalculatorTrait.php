@@ -16,6 +16,11 @@ trait CalculatorTrait
         return $this->calculator->getIdentity();
     }
 
+    public function negate(Point $point): Point
+    {
+        return $this->calculator->negate($point);
+    }
+
     public function add(Point $a, Point $b): Point
     {
         return $this->calculator->add($a, $b);

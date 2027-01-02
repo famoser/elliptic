@@ -6,6 +6,11 @@ use Famoser\Elliptic\Primitives\Point;
 
 trait MathAddTrait
 {
+    public function negate(Point $point): Point
+    {
+        return $this->math->negate($point);
+    }
+
     public function add(Point $a, Point $b): Point
     {
         return $this->math->add($a, $b);

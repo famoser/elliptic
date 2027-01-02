@@ -8,6 +8,15 @@ trait BirationalMapMathTrait
 {
     use MathIdentityTrait;
 
+    public function negate(Point $point): Point
+    {
+        $mapped = $this->birationalMap->map($this->math, $point);
+
+        $mappedResult = $this->math->negate($mapped);
+
+        return $this->birationalMap->reverse($this, $mappedResult);
+    }
+
     public function add(Point $a, Point $b): Point
     {
         $mappedA = $this->birationalMap->map($this->math, $a);

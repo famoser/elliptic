@@ -5,6 +5,7 @@
 namespace Famoser\Elliptic\Math\Calculator\Adder;
 
 use Famoser\Elliptic\Math\Primitives\ExtendedCoordinates;
+use Famoser\Elliptic\Math\Primitives\ProjectiveCoordinates;
 
 /**
  * Assumes Twisted Edwards curve with a=-1
@@ -17,6 +18,11 @@ use Famoser\Elliptic\Math\Primitives\ExtendedCoordinates;
  */
 trait TwED_ANeg1_Adder
 {
+    public function negate(ExtendedCoordinates $point): ExtendedCoordinates
+    {
+        return new ExtendedCoordinates($this->field->neg($point->X), $point->Y, $point->Z, $this->field->neg($point->Z));
+    }
+
     /**
      * Algorithm 5.1.4: Complete point addition (rfc8032)
      * Equivalent to algorithm at the end of section 3.1 in https://eprint.iacr.org/2008/522.pdf

@@ -20,6 +20,15 @@ trait NativeCalculatorTrait
         return $this->calculator->nativeToAffine($native);
     }
 
+    public function negate(Point $point): Point
+    {
+        $native = $this->calculator->affineToNative($point);
+
+        $nativeResult = $this->calculator->negate($native);
+
+        return $this->calculator->nativeToAffine($nativeResult);
+    }
+
     public function add(Point $a, Point $b): Point
     {
         $nativeA = $this->calculator->affineToNative($a);
