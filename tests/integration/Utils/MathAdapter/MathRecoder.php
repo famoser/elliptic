@@ -38,6 +38,12 @@ class MathRecoder implements MathInterface
         return $this->math->getIdentity();
     }
 
+    public function negate(Point $point): Point
+    {
+        $this->operations[$this->context][] = ['negate', [$point]];
+        return $this->math->negate($point);
+    }
+
     public function double(Point $a): Point
     {
         $this->operations[$this->context][] = ['double', [$a]];

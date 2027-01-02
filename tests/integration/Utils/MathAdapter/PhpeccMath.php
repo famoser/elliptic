@@ -10,6 +10,7 @@ use Mdanter\Ecc\Math\ConstantTimeMath;
 use Mdanter\Ecc\Math\GmpMathInterface;
 use Mdanter\Ecc\Optimized\OptimizedCurveOpsInterface;
 use Mdanter\Ecc\Primitives\CurveFpInterface;
+use Mdanter\Ecc\Primitives\JacobianPoint;
 use Mdanter\Ecc\Primitives\PointInterface;
 
 class PhpeccMath extends AbstractMath implements MathInterface
@@ -35,6 +36,11 @@ class PhpeccMath extends AbstractMath implements MathInterface
     public function getIdentity(): Point
     {
         return new Point(gmp_init(0), gmp_init(0));
+    }
+
+    public function negate(Point $point): Point
+    {
+        throw new \Exception("Not implemented");
     }
 
     public function double(Point $a): Point
