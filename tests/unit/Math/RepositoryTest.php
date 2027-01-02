@@ -8,8 +8,6 @@ use Famoser\Elliptic\Math\MathFactory;
 use Famoser\Elliptic\Primitives\Curve;
 use PHPUnit\Framework\TestCase;
 
-use function PHPUnit\Framework\returnArgument;
-
 class RepositoryTest extends TestCase
 {
     public static function provideCurves(): array

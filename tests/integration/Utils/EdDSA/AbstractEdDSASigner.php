@@ -6,8 +6,8 @@ namespace Famoser\Elliptic\Tests\Integration\Utils\EdDSA;
 
 use Famoser\Elliptic\Math\MathInterface;
 use Famoser\Elliptic\Primitives\Point;
-use Famoser\Elliptic\Serializer\RFC7748\BinaryDecoder;
 use Famoser\Elliptic\Serializer\PointDecoder\PointYDecoderInterface;
+use Famoser\Elliptic\Serializer\RFC7748\BinaryDecoder;
 use Famoser\Elliptic\Serializer\RFC7748Serializer;
 
 /**
