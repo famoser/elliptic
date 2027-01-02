@@ -53,7 +53,7 @@ class PrimeField
         return gmp_invert($z, $this->prime);
     }
 
-    public function neg(\GMP $z): \GMP|false
+    public function neg(\GMP $z): \GMP
     {
         return gmp_mod(gmp_neg($z), $this->prime);
     }
