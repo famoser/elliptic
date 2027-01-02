@@ -4,7 +4,7 @@ namespace Famoser\Elliptic\Math\Traits;
 
 use Famoser\Elliptic\Primitives\Point;
 
-trait AddMathTrait
+trait MathAddTrait
 {
     public function add(Point $a, Point $b): Point
     {

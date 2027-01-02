@@ -6,7 +6,7 @@ use Famoser\Elliptic\Primitives\Point;
 
 trait BirationalMapMathTrait
 {
-    use IdentityMathTrait;
+    use MathIdentityTrait;
 
     public function add(Point $a, Point $b): Point
     {

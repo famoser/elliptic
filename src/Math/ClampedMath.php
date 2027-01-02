@@ -2,8 +2,8 @@
 
 namespace Famoser\Elliptic\Math;
 
-use Famoser\Elliptic\Math\Traits\AddMathTrait;
-use Famoser\Elliptic\Math\Traits\IdentityMathTrait;
+use Famoser\Elliptic\Math\Traits\MathAddTrait;
+use Famoser\Elliptic\Math\Traits\MathIdentityTrait;
 use Famoser\Elliptic\Primitives\Point;
 
 /**
@@ -12,8 +12,8 @@ use Famoser\Elliptic\Primitives\Point;
  */
 class ClampedMath extends AbstractMath
 {
-    use IdentityMathTrait;
-    use AddMathTrait;
+    use MathIdentityTrait;
+    use MathAddTrait;
 
     private readonly MathInterface $math;
 
