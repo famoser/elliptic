@@ -2,6 +2,7 @@
 
 namespace Famoser\Elliptic\Math;
 
+use Famoser\Elliptic\Math\Traits\MathInfinityTrait;
 use Famoser\Elliptic\Math\Traits\TwistedMathTrait;
 use Famoser\Elliptic\Math\Twister\QuadraticTwister;
 use Famoser\Elliptic\Primitives\Curve;
@@ -12,9 +13,10 @@ use Famoser\Elliptic\Primitives\QuadraticTwist;
  *
  * Some hardening against side-channels has been done.
  */
-class SW_QT_ANeg3_Math extends AbstractMath
+class SW_QT_ANeg3_Math extends AbstractMath implements MathInfinityInterface
 {
     use TwistedMathTrait;
+    use MathInfinityTrait;
 
     private readonly QuadraticTwister $twister;
     private readonly SW_ANeg3_Math $math;
