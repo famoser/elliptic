@@ -9,7 +9,6 @@ use Famoser\Elliptic\Curves\SEC2CurveFactory;
 use Famoser\Elliptic\Math\MathInterface;
 use Famoser\Elliptic\Math\SW_A0_Math;
 use Famoser\Elliptic\Math\SW_QT_ANeg3_Math;
-use Famoser\Elliptic\Math\SWUnsafeMath;
 use Famoser\Elliptic\Tests\Integration\Utils\AsnEncoder;
 use Famoser\Elliptic\Tests\Integration\WycheProof\Traits\DiffieHellmanTrait;
 use Famoser\Elliptic\Tests\Integration\WycheProof\Traits\EncodedPointTrait;

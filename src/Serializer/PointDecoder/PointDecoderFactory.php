@@ -2,21 +2,7 @@
 
 namespace Famoser\Elliptic\Serializer\PointDecoder;
 
-use Famoser\Elliptic\Curves\BernsteinCurveFactory;
-use Famoser\Elliptic\Curves\BrainpoolCurveFactory;
-use Famoser\Elliptic\Curves\CurveRepository;
-use Famoser\Elliptic\Math\EDMath;
-use Famoser\Elliptic\Math\EDUnsafeMath;
 use Famoser\Elliptic\Math\MathInterface;
-use Famoser\Elliptic\Math\MG_ED_Math;
-use Famoser\Elliptic\Math\MG_TwED_ANeg1_Math;
-use Famoser\Elliptic\Math\MGUnsafeMath;
-use Famoser\Elliptic\Math\SW_ANeg3_Math;
-use Famoser\Elliptic\Math\SW_QT_ANeg3_Math;
-use Famoser\Elliptic\Math\SWUnsafeMath;
-use Famoser\Elliptic\Math\TwED_ANeg1_Math;
-use Famoser\Elliptic\Math\TwEDUnsafeMath;
-use Famoser\Elliptic\Primitives\Curve;
 use Famoser\Elliptic\Primitives\CurveType;
 
 class PointDecoderFactory
