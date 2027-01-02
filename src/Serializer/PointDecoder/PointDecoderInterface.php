@@ -9,6 +9,13 @@ interface PointDecoderInterface
 {
     public function getCurve(): Curve;
 
+    /**
+     * @throws PointDecoderException
+     */
     public function fromCoordinates(\GMP $x, \GMP $y): Point;
+
+    /**
+     * @throws PointDecoderException
+     */
     public function fromXCoordinate(\GMP $x, ?bool $isEvenY = null): Point;
 }

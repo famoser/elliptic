@@ -9,5 +9,8 @@ interface PointYDecoderInterface
 {
     public function getCurve(): Curve;
 
+    /**
+     * @throws PointDecoderException
+     */
     public function fromYCoordinate(\GMP $y, ?bool $isEvenX = null): Point;
 }
